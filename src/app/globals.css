@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-display: "DM Sans", "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: #f6f8f7;
+  --color-surface: #ffffff;
+  --color-ink: #17211e;
+  --color-muted: #55625d;
+  --color-line: #dbe3df;
+  --color-line-strong: #b9c6c0;
+  --color-brand: #0f5e4a;
+  --color-brand-strong: #0a4436;
+  --color-mint: #e3f4ec;
+  --color-mint-strong: #c3e7d5;
+  --color-amber-ink: #7a3e06;
+  --color-amber-bg: #fff6e3;
+  --color-amber-line: #efc27a;
+  --color-danger: #b42318;
+  --color-danger-bg: #fdecea;
+
+  --color-z-dentro: #a7debd;
+  --color-z-leve: #78a6e6;
+  --color-z-moderada: #d6a014;
+  --color-z-acentuada: #961e1e;
+
+  --radius-card: 8px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 3px solid #1c7c62;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: var(--color-mint-strong);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  body {
+    background: #fff;
+    font-size: 10.5pt;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-block {
+    break-inside: avoid;
+  }
+  main {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+  table {
+    font-size: 9pt;
+  }
+  thead {
+    display: table-header-group;
+  }
+  tr {
+    break-inside: avoid;
+  }
+}
+
+.print-only {
+  display: none;
+}

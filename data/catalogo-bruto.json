@@ -1,0 +1,600 @@
+[
+  {
+    "sistema": "Cardiovascular e Cerebrovascular",
+    "perfis": [
+      "f",
+      "m"
+    ],
+    "itens": [
+      "Viscosidade do sangue",
+      "Cristal de colesterol",
+      "Gordura no sangue",
+      "Resistência vascular",
+      "Elasticidade vascular",
+      "Demanda de sangue do miocárdio",
+      "Volume de perfusão sanguínea do miocárdio",
+      "Consumo de oxigênio do miocárdio",
+      "Volume sistólico",
+      "Impedância de ejeção do ventrículo esquerdo",
+      "Potência efetiva de bombeamento do ventrículo esquerdo",
+      "Elasticidade da artéria coronária",
+      "Pressão de perfusão coronária",
+      "Elasticidade dos vasos cerebrais",
+      "Irrigação sanguínea do tecido cerebral"
+    ]
+  },
+  {
+    "sistema": "Função Gastrointestinal",
+    "perfis": [
+      "f",
+      "m"
+    ],
+    "itens": [
+      "Coeficiente de secreção de pepsina",
+      "Coeficiente de peristaltismo gástrico",
+      "Coeficiente de absorção gástrica",
+      "Coeficiente de peristaltismo do intestino delgado",
+      "Coeficiente das funções de absorção do intestino delgado"
+    ]
+  },
+  {
+    "sistema": "Função do Intestino Grosso",
+    "perfis": [
+      "f",
+      "m"
+    ],
+    "itens": [
+      "Coeficiente de peristaltismo do intestino grosso",
+      "Coeficiente de absorção do cólon",
+      "Coeficiente de bactérias intestinais",
+      "Coeficiente de pressão intraluminal"
+    ]
+  },
+  {
+    "sistema": "Função Hepática",
+    "perfis": [
+      "f",
+      "m"
+    ],
+    "itens": [
+      "Metabolismo de proteínas",
+      "Função de desintoxicação",
+      "Função de secreção biliar",
+      "Teor de gordura no fígado",
+      "Função de produção de energia"
+    ]
+  },
+  {
+    "sistema": "Função da Vesícula Biliar",
+    "perfis": [
+      "f",
+      "m"
+    ],
+    "itens": [
+      "Globulina sérica (A/G)",
+      "Bilirrubina total (BT)",
+      "Bilirrubina direta (BD)",
+      "Fosfatase alcalina (ALP)",
+      "Ácido biliar total do soro sanguíneo (TBA)"
+    ]
+  },
+  {
+    "sistema": "Função Pancreática",
+    "perfis": [
+      "f",
+      "m"
+    ],
+    "itens": [
+      "Insulina",
+      "Glucagon",
+      "polipeptídeo pancreático (PP)"
+    ]
+  },
+  {
+    "sistema": "Função Renal",
+    "perfis": [
+      "f",
+      "m"
+    ],
+    "itens": [
+      "Índice de urobilinogênio",
+      "Índice de ácido úrico",
+      "Índice de proteinúria",
+      "Nitrogênio uréico"
+    ]
+  },
+  {
+    "sistema": "Função Pulmonar",
+    "perfis": [
+      "f",
+      "m"
+    ],
+    "itens": [
+      "Capacidade vital (CV)",
+      "Capacidade pulmonar total (CPT)",
+      "Teor de oxigênio arterial (PaCO2)",
+      "Resistência das vias aéreas RAM"
+    ]
+  },
+  {
+    "sistema": "Nervos Cerebrais",
+    "perfis": [
+      "f",
+      "m"
+    ],
+    "itens": [
+      "Irrigação sanguínea do tecido cerebral",
+      "Arteriosclerose cerebral",
+      "Estado funcional dos nervos cranianos",
+      "Índice emocional",
+      "Índice de memória (ZS)"
+    ]
+  },
+  {
+    "sistema": "Densidade Mineral Óssea",
+    "perfis": [
+      "f",
+      "m"
+    ],
+    "itens": [
+      "Coeficiente de osteoclastos",
+      "Grau de osteoporose",
+      "Densidade mineral óssea",
+      "Perda de cálcio",
+      "Grau de hiperplasia óssea"
+    ]
+  },
+  {
+    "sistema": "Doença Óssea Reumatoide",
+    "perfis": [
+      "f",
+      "m"
+    ],
+    "itens": [
+      "Coeficiente de osteoporose",
+      "Coeficiente de reumatismo",
+      "Calcificação coluna cervical",
+      "Calcificação coluna lombar",
+      "Coeficiente de hiperplasia óssea"
+    ]
+  },
+  {
+    "sistema": "Índice de Crescimento Ósseo",
+    "perfis": [
+      "f",
+      "m"
+    ],
+    "itens": [
+      "Fosfatase alcalina óssea",
+      "Osteocalcina",
+      "Consolidação dos ossos longos",
+      "Consolidação da cartilagem dos ossos curtos",
+      "Linha epifisária"
+    ]
+  },
+  {
+    "sistema": "Glicemia",
+    "perfis": [
+      "f",
+      "m"
+    ],
+    "itens": [
+      "Coeficiente de glicose no sangue",
+      "Coeficiente de glicose na urina",
+      "Coeficiente de secreção de insulina"
+    ]
+  },
+  {
+    "sistema": "Oligoelementos",
+    "perfis": [
+      "f",
+      "m"
+    ],
+    "itens": [
+      "Cálcio",
+      "Ferro",
+      "Zinco",
+      "Selênio",
+      "Fósforo",
+      "Potássio",
+      "Magnésio",
+      "Cobre",
+      "Cobalto",
+      "Manganês",
+      "Iodo",
+      "Níquel",
+      "Flúor",
+      "Molibdênio",
+      "Vanádio",
+      "Estanho",
+      "Silício",
+      "Estrôncio",
+      "Boro"
+    ]
+  },
+  {
+    "sistema": "Vitaminas",
+    "perfis": [
+      "f",
+      "m"
+    ],
+    "itens": [
+      "Vitamina A",
+      "Vitamina B1",
+      "Vitamina B2",
+      "Vitamina B3",
+      "Vitamina B6",
+      "Vitamina B12",
+      "Vitamina C",
+      "Vitamina D3",
+      "Vitamina E",
+      "Vitamina K"
+    ]
+  },
+  {
+    "sistema": "Aminoácidos",
+    "perfis": [
+      "f",
+      "m"
+    ],
+    "itens": [
+      "Lisina",
+      "Triptofano",
+      "Fenilalanina",
+      "Metionina",
+      "Treonina",
+      "Isoleucina",
+      "Leucina",
+      "Valina",
+      "Histidina",
+      "Arginina"
+    ]
+  },
+  {
+    "sistema": "Coenzimas",
+    "perfis": [
+      "f",
+      "m"
+    ],
+    "itens": [
+      "Nicotinamida",
+      "Biotina",
+      "Ácido pantotênico",
+      "Ácido fólico",
+      "Coenzima Q10",
+      "Glutationa"
+    ]
+  },
+  {
+    "sistema": "Ácidos Graxos",
+    "perfis": [
+      "f",
+      "m"
+    ],
+    "itens": [
+      "Ácido linoleico",
+      "Ácido α-linolênico",
+      "Ácido γ-linolênico",
+      "Ácido araquidônico"
+    ]
+  },
+  {
+    "sistema": "Sistema Endócrino",
+    "perfis": [
+      "f",
+      "m"
+    ],
+    "itens": [
+      "Índice de secreção da tireoide",
+      "Índice de secreção do paratormônio",
+      "Índice das glândulas suprarrenais",
+      "Índice de secreção da hipófise",
+      "Índice de secreção da pineal",
+      "Índice de secreção do timo",
+      "Índice de secreção glandular"
+    ]
+  },
+  {
+    "sistema": "Sistema Imunológico",
+    "perfis": [
+      "f",
+      "m"
+    ],
+    "itens": [
+      "Índice dos linfonodos",
+      "Índice imune das amígdalas",
+      "Índice da medula óssea",
+      "Índice do baço",
+      "Índice do timo",
+      "Índice de imunoglobulinas",
+      "Índice imune das mucosas",
+      "Índice de imunidade do trato respiratório",
+      "Índice de imunidade gastrointestinal"
+    ]
+  },
+  {
+    "sistema": "Tireoide",
+    "perfis": [
+      "f",
+      "m"
+    ],
+    "itens": [
+      "Tiroxina livre (T4L)",
+      "Tireoglobulina",
+      "Os anticorpos anti- tireoglobulina",
+      "Triiodotironina (T3)"
+    ]
+  },
+  {
+    "sistema": "Toxinas",
+    "perfis": [
+      "f",
+      "m"
+    ],
+    "itens": [
+      "Bebidas estimulantes",
+      "Tabaco / nicotina",
+      "Radiação eletromagnética",
+      "Resíduos tóxicos de pesticida"
+    ]
+  },
+  {
+    "sistema": "Metais Pesados",
+    "perfis": [
+      "f",
+      "m"
+    ],
+    "itens": [
+      "Chumbo",
+      "Mercúrio",
+      "Cádmio",
+      "Cromo",
+      "Arsênio",
+      "Antimônio",
+      "Tálio",
+      "Alumínio"
+    ]
+  },
+  {
+    "sistema": "Alergias",
+    "perfis": [
+      "f",
+      "m"
+    ],
+    "itens": [
+      "Índice de alergia a medicamentos",
+      "Índice de alergia a álcool",
+      "Índice de alergia a pólen",
+      "Índice de alergia a injeções",
+      "Índice de alergia a tinta",
+      "Índice de alergia a poeira",
+      "Índice de alergia a fumaça",
+      "Índice de alergia a tintura de cabelo",
+      "Índice de alergia a frutos do mar",
+      "Índice de alergia a leite",
+      "fibra química",
+      "Índice alergia de contato",
+      "Alergia a acessorios de metal"
+    ]
+  },
+  {
+    "sistema": "Obesidade",
+    "perfis": [
+      "f",
+      "m"
+    ],
+    "itens": [
+      "Coeficiente de metabolismo lipídico anormal",
+      "Coeficiente de alteração do tecido adiposo marrom",
+      "Coeficiente de hiperinsulinemia",
+      "Coeficiente de alteração do núcleo hipotalâmico",
+      "Coeficiente de triglicerídeos anormais"
+    ]
+  },
+  {
+    "sistema": "Pele",
+    "perfis": [
+      "f",
+      "m"
+    ],
+    "itens": [
+      "Índice de colágeno da pele",
+      "Índice de oleosidade da pele",
+      "Índice de imunidade da pele",
+      "Índice de hidratação da pele",
+      "Perda de hidratação da pele",
+      "Índice de elasticidade da pele",
+      "Índice de melanina da pele",
+      "Índice de queratinização da pele",
+      "Índice dos radicais livres da pele",
+      "Índice de dilatação dos vasos sanguÍneos da pele"
+    ]
+  },
+  {
+    "sistema": "Olhos",
+    "perfis": [
+      "f",
+      "m"
+    ],
+    "itens": [
+      "Bolsas sob os olhos",
+      "Rugas nos olhos (colágeno)",
+      "Olheiras",
+      "Flacidez",
+      "Edema",
+      "Atividade celular dos olhos",
+      "Fadiga visual",
+      "Obstrução linfática"
+    ]
+  },
+  {
+    "sistema": "Colágeno",
+    "perfis": [
+      "f",
+      "m"
+    ],
+    "itens": [
+      "Olhos",
+      "Dentes",
+      "Cabelo e pele",
+      "Sistema endócrino",
+      "Sistema circulatório",
+      "Sistema digestivo",
+      "Sistema imunológico",
+      "Sistema locomotor",
+      "Tecido muscular",
+      "Metabolismo de gorduras",
+      "Sistema reprodutor",
+      "Sistema nervoso",
+      "Esqueleto",
+      "Desintoxicação e metabolismo"
+    ]
+  },
+  {
+    "sistema": "Meridianos",
+    "perfis": [
+      "f",
+      "m"
+    ],
+    "itens": [
+      "Meridiano do Pulmão (Tai Yin da mão)",
+      "Meridiano do Intestino Grosso (Yang Ming da mão)",
+      "Meridiano do Estômago (Yang Ming do pé)",
+      "Meridiano do Baço-Pâncreas (Tai Yin do pé)",
+      "Meridiano do Coração (Shao Yin da mão)",
+      "Meridiano do Intestino Delgado (Tai Yang da mão)",
+      "Meridiano da Bexiga (Tai Yang do pé)",
+      "Meridiano do Rim (Shao Yin do pé)",
+      "Meridiano do Pericárdio (Jue Yin da mão)",
+      "Meridiano do Triplo Aquecedor (Shao Yang da mão)",
+      "Meridiano da Vesícula Biliar (Shao Yang do pé)",
+      "Meridiano do Fígado (Jue Yin do pé)",
+      "Vaso Concepção (Ren Mai)",
+      "Vaso Governador (Du Mai)",
+      "Vaso Penetrador (Chong Mai)",
+      "Vaso da Cintura (Dai Mai)"
+    ]
+  },
+  {
+    "sistema": "Pulso Coração e Cérebro",
+    "perfis": [
+      "f",
+      "m"
+    ],
+    "itens": [
+      "Índice sistólico",
+      "Volume sistólico (VS)",
+      "Resistência periférica (RPT)",
+      "Coeficiente K da onda de pulso",
+      "Saturação de oxigênio cerebrovascular (Sa)",
+      "Volume de oxigênio cerebrovascular (CaCO2)",
+      "Pressão de oxigênio cerebrovascular (PaO2)"
+    ]
+  },
+  {
+    "sistema": "Lipídios do Sangue",
+    "perfis": [
+      "f",
+      "m"
+    ],
+    "itens": [
+      "Viscosidade do sangue",
+      "Colesterol total (CT)",
+      "Triglicerídeos (TG)",
+      "Gordura neutra (MB)",
+      "Complexo imune circulante (CIC)",
+      "Lipoproteína de alta densidade (HDL-C)",
+      "Lipoproteína de baixa densidade (LDL-C)"
+    ]
+  },
+  {
+    "sistema": "Ginecologia",
+    "perfis": [
+      "f"
+    ],
+    "itens": [
+      "Hormônio feminino",
+      "Gonadotrofina",
+      "Prolactina",
+      "Progesterona",
+      "Coeficiente de vaginite",
+      "Coeficiente de doença inflamatória pélvica",
+      "Coeficiente de cervicite",
+      "Coeficiente de anexite",
+      "Coeficiente de quistos nos ovarios"
+    ]
+  },
+  {
+    "sistema": "Mamas",
+    "perfis": [
+      "f"
+    ],
+    "itens": [
+      "Coeficiente de hiperplasia mamária",
+      "Coeficiente de mastite aguda",
+      "Coeficiente de mastite crônica",
+      "Coeficiente de desequilíbrio endócrino",
+      "Coeficiente de fibroadenoma mamário"
+    ]
+  },
+  {
+    "sistema": "Ciclo Menstrual",
+    "perfis": [
+      "f"
+    ],
+    "itens": [
+      "Hormônio beta",
+      "Proteína reativa",
+      "Fibrinogênio",
+      "Velocidade de sedimentação"
+    ]
+  },
+  {
+    "sistema": "Avaliação Física Básica",
+    "perfis": [
+      "f",
+      "m"
+    ],
+    "itens": [
+      "Capacidade de reação fisica",
+      "Capacidade cerebral",
+      "Falta de água",
+      "Hipóxia",
+      "PH"
+    ]
+  },
+  {
+    "sistema": "Próstata",
+    "perfis": [
+      "m"
+    ],
+    "itens": [
+      "Grau de hiperplasia da próstata",
+      "Grau de calcificação da próstata",
+      "Prostatite"
+    ]
+  },
+  {
+    "sistema": "Função Sexual Masculina",
+    "perfis": [
+      "m"
+    ],
+    "itens": [
+      "Testosterona",
+      "Gonadotrofinaa",
+      "Transmissor da ereção"
+    ]
+  },
+  {
+    "sistema": "Esperma e Sêmen",
+    "perfis": [
+      "m"
+    ],
+    "itens": [
+      "Volume de sêmen",
+      "Tempo de liquefação",
+      "Número de espermatozóides",
+      "Taxa de motilidade do esperma"
+    ]
+  }
+]

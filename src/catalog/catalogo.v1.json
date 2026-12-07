@@ -1,0 +1,1730 @@
+{
+  "schema": 1,
+  "version": "2026.12.1",
+  "importedAt": "2026-12-05T19:11:59.098Z",
+  "sourceSha256": "2c2e13016fe3c06ebf9caecefd0a5d55b650d1689d22b243afa62c133dd1eda7",
+  "systems": [
+    {
+      "id": "sis_qvayz43j",
+      "nome": "Cardiovascular e Cerebrovascular",
+      "nomeOriginal": "Cardiovascular e Cerebrovascular",
+      "perfis": [
+        "f",
+        "m"
+      ],
+      "itens": [
+        {
+          "id": "itm_06m3jbbn9e",
+          "nomeOriginal": "Viscosidade do sangue",
+          "nome": "Viscosidade do sangue"
+        },
+        {
+          "id": "itm_pmnt46cct1",
+          "nomeOriginal": "Cristal de colesterol",
+          "nome": "Cristal de colesterol"
+        },
+        {
+          "id": "itm_jkgtzs3daq",
+          "nomeOriginal": "Gordura no sangue",
+          "nome": "Gordura no sangue"
+        },
+        {
+          "id": "itm_ha8v3cp2kh",
+          "nomeOriginal": "Resistência vascular",
+          "nome": "Resistência vascular"
+        },
+        {
+          "id": "itm_0wrv9hzcs2",
+          "nomeOriginal": "Elasticidade vascular",
+          "nome": "Elasticidade vascular"
+        },
+        {
+          "id": "itm_2z296k0tw1",
+          "nomeOriginal": "Demanda de sangue do miocárdio",
+          "nome": "Demanda de sangue do miocárdio"
+        },
+        {
+          "id": "itm_t233h7mr2n",
+          "nomeOriginal": "Volume de perfusão sanguínea do miocárdio",
+          "nome": "Volume de perfusão sanguínea do miocárdio"
+        },
+        {
+          "id": "itm_2nf7sjgg76",
+          "nomeOriginal": "Consumo de oxigênio do miocárdio",
+          "nome": "Consumo de oxigênio do miocárdio"
+        },
+        {
+          "id": "itm_8sxvvm771n",
+          "nomeOriginal": "Volume sistólico",
+          "nome": "Volume sistólico"
+        },
+        {
+          "id": "itm_1rtm2hzsd0",
+          "nomeOriginal": "Impedância de ejeção do ventrículo esquerdo",
+          "nome": "Impedância de ejeção do ventrículo esquerdo"
+        },
+        {
+          "id": "itm_dth0q2epcz",
+          "nomeOriginal": "Potência efetiva de bombeamento do ventrículo esquerdo",
+          "nome": "Potência efetiva de bombeamento do ventrículo esquerdo"
+        },
+        {
+          "id": "itm_m23b4pet6j",
+          "nomeOriginal": "Elasticidade da artéria coronária",
+          "nome": "Elasticidade da artéria coronária"
+        },
+        {
+          "id": "itm_96127t63dp",
+          "nomeOriginal": "Pressão de perfusão coronária",
+          "nome": "Pressão de perfusão coronária"
+        },
+        {
+          "id": "itm_4jrx5x7m8k",
+          "nomeOriginal": "Elasticidade dos vasos cerebrais",
+          "nome": "Elasticidade dos vasos cerebrais"
+        },
+        {
+          "id": "itm_kqxvyn5022",
+          "nomeOriginal": "Irrigação sanguínea do tecido cerebral",
+          "nome": "Irrigação sanguínea do tecido cerebral"
+        }
+      ]
+    },
+    {
+      "id": "sis_7yhc5m6c",
+      "nome": "Função Gastrointestinal",
+      "nomeOriginal": "Função Gastrointestinal",
+      "perfis": [
+        "f",
+        "m"
+      ],
+      "itens": [
+        {
+          "id": "itm_s561gmjg1f",
+          "nomeOriginal": "Coeficiente de secreção de pepsina",
+          "nome": "Coeficiente de secreção de pepsina"
+        },
+        {
+          "id": "itm_vmq9jcgcgx",
+          "nomeOriginal": "Coeficiente de peristaltismo gástrico",
+          "nome": "Coeficiente de peristaltismo gástrico"
+        },
+        {
+          "id": "itm_vw1trpyv2r",
+          "nomeOriginal": "Coeficiente de absorção gástrica",
+          "nome": "Coeficiente de absorção gástrica"
+        },
+        {
+          "id": "itm_w999ccvmdf",
+          "nomeOriginal": "Coeficiente de peristaltismo do intestino delgado",
+          "nome": "Coeficiente de peristaltismo do intestino delgado"
+        },
+        {
+          "id": "itm_bww36qdh2z",
+          "nomeOriginal": "Coeficiente das funções de absorção do intestino delgado",
+          "nome": "Coeficiente das funções de absorção do intestino delgado"
+        }
+      ]
+    },
+    {
+      "id": "sis_me42ak4h",
+      "nome": "Função do Intestino Grosso",
+      "nomeOriginal": "Função do Intestino Grosso",
+      "perfis": [
+        "f",
+        "m"
+      ],
+      "itens": [
+        {
+          "id": "itm_mgddqhm9rn",
+          "nomeOriginal": "Coeficiente de peristaltismo do intestino grosso",
+          "nome": "Coeficiente de peristaltismo do intestino grosso"
+        },
+        {
+          "id": "itm_67frng86ja",
+          "nomeOriginal": "Coeficiente de absorção do cólon",
+          "nome": "Coeficiente de absorção do cólon"
+        },
+        {
+          "id": "itm_1bbvzszzc7",
+          "nomeOriginal": "Coeficiente de bactérias intestinais",
+          "nome": "Coeficiente de bactérias intestinais"
+        },
+        {
+          "id": "itm_2smb4bwnc5",
+          "nomeOriginal": "Coeficiente de pressão intraluminal",
+          "nome": "Coeficiente de pressão intraluminal"
+        }
+      ]
+    },
+    {
+      "id": "sis_0tvgyhbm",
+      "nome": "Função Hepática",
+      "nomeOriginal": "Função Hepática",
+      "perfis": [
+        "f",
+        "m"
+      ],
+      "itens": [
+        {
+          "id": "itm_8e159xkhtd",
+          "nomeOriginal": "Metabolismo de proteínas",
+          "nome": "Metabolismo de proteínas"
+        },
+        {
+          "id": "itm_ecmy704ede",
+          "nomeOriginal": "Função de desintoxicação",
+          "nome": "Função de desintoxicação"
+        },
+        {
+          "id": "itm_1r6p5zpn1c",
+          "nomeOriginal": "Função de secreção biliar",
+          "nome": "Função de secreção biliar"
+        },
+        {
+          "id": "itm_crb48gmjz1",
+          "nomeOriginal": "Teor de gordura no fígado",
+          "nome": "Teor de gordura no fígado"
+        },
+        {
+          "id": "itm_hm1w7cwdk8",
+          "nomeOriginal": "Função de produção de energia",
+          "nome": "Função de produção de energia"
+        }
+      ]
+    },
+    {
+      "id": "sis_9szhn8y5",
+      "nome": "Função da Vesícula Biliar",
+      "nomeOriginal": "Função da Vesícula Biliar",
+      "perfis": [
+        "f",
+        "m"
+      ],
+      "itens": [
+        {
+          "id": "itm_ktc2rvmns0",
+          "nomeOriginal": "Globulina sérica (A/G)",
+          "nome": "Globulina sérica (A/G)"
+        },
+        {
+          "id": "itm_v1b4q4e62t",
+          "nomeOriginal": "Bilirrubina total (BT)",
+          "nome": "Bilirrubina total (BT)"
+        },
+        {
+          "id": "itm_931j42tw9m",
+          "nomeOriginal": "Bilirrubina direta (BD)",
+          "nome": "Bilirrubina direta (BD)"
+        },
+        {
+          "id": "itm_m413gax654",
+          "nomeOriginal": "Fosfatase alcalina (ALP)",
+          "nome": "Fosfatase alcalina (ALP)"
+        },
+        {
+          "id": "itm_xjgw344797",
+          "nomeOriginal": "Ácido biliar total do soro sanguíneo (TBA)",
+          "nome": "Ácido biliar total do soro sanguíneo (TBA)"
+        }
+      ]
+    },
+    {
+      "id": "sis_vf5whxfc",
+      "nome": "Função Pancreática",
+      "nomeOriginal": "Função Pancreática",
+      "perfis": [
+        "f",
+        "m"
+      ],
+      "itens": [
+        {
+          "id": "itm_da9e9wr8ep",
+          "nomeOriginal": "Insulina",
+          "nome": "Insulina"
+        },
+        {
+          "id": "itm_1npn2b5nn1",
+          "nomeOriginal": "Glucagon",
+          "nome": "Glucagon"
+        },
+        {
+          "id": "itm_6b9pjpkkv3",
+          "nomeOriginal": "polipeptídeo pancreático (PP)",
+          "nome": "Polipeptídeo pancreático (PP)"
+        }
+      ]
+    },
+    {
+      "id": "sis_w61y4gxq",
+      "nome": "Função Renal",
+      "nomeOriginal": "Função Renal",
+      "perfis": [
+        "f",
+        "m"
+      ],
+      "itens": [
+        {
+          "id": "itm_00p731gzd6",
+          "nomeOriginal": "Índice de urobilinogênio",
+          "nome": "Índice de urobilinogênio"
+        },
+        {
+          "id": "itm_k2r0s9nx5m",
+          "nomeOriginal": "Índice de ácido úrico",
+          "nome": "Índice de ácido úrico"
+        },
+        {
+          "id": "itm_t0cvvvh582",
+          "nomeOriginal": "Índice de proteinúria",
+          "nome": "Índice de proteinúria"
+        },
+        {
+          "id": "itm_yqq66a0gw2",
+          "nomeOriginal": "Nitrogênio uréico",
+          "nome": "Nitrogênio ureico"
+        }
+      ]
+    },
+    {
+      "id": "sis_v5ye8qgf",
+      "nome": "Função Pulmonar",
+      "nomeOriginal": "Função Pulmonar",
+      "perfis": [
+        "f",
+        "m"
+      ],
+      "itens": [
+        {
+          "id": "itm_q4ysdqn2cw",
+          "nomeOriginal": "Capacidade vital (CV)",
+          "nome": "Capacidade vital (CV)"
+        },
+        {
+          "id": "itm_w716hvajqb",
+          "nomeOriginal": "Capacidade pulmonar total (CPT)",
+          "nome": "Capacidade pulmonar total (CPT)"
+        },
+        {
+          "id": "itm_51ggf3ygbj",
+          "nomeOriginal": "Teor de oxigênio arterial (PaCO2)",
+          "nome": "Teor de oxigênio arterial (PaCO2)"
+        },
+        {
+          "id": "itm_sxphyjkcrk",
+          "nomeOriginal": "Resistência das vias aéreas RAM",
+          "nome": "Resistência das vias aéreas RAM"
+        }
+      ]
+    },
+    {
+      "id": "sis_pjtfr3gr",
+      "nome": "Nervos Cerebrais",
+      "nomeOriginal": "Nervos Cerebrais",
+      "perfis": [
+        "f",
+        "m"
+      ],
+      "itens": [
+        {
+          "id": "itm_ryjmhdba24",
+          "nomeOriginal": "Irrigação sanguínea do tecido cerebral",
+          "nome": "Irrigação sanguínea do tecido cerebral"
+        },
+        {
+          "id": "itm_29hwpwj01s",
+          "nomeOriginal": "Arteriosclerose cerebral",
+          "nome": "Arteriosclerose cerebral"
+        },
+        {
+          "id": "itm_vry908z1bh",
+          "nomeOriginal": "Estado funcional dos nervos cranianos",
+          "nome": "Estado funcional dos nervos cranianos"
+        },
+        {
+          "id": "itm_z2v37dhx5r",
+          "nomeOriginal": "Índice emocional",
+          "nome": "Índice emocional"
+        },
+        {
+          "id": "itm_qaez39vvpj",
+          "nomeOriginal": "Índice de memória (ZS)",
+          "nome": "Índice de memória (ZS)"
+        }
+      ]
+    },
+    {
+      "id": "sis_q9z5x3fp",
+      "nome": "Densidade Mineral Óssea",
+      "nomeOriginal": "Densidade Mineral Óssea",
+      "perfis": [
+        "f",
+        "m"
+      ],
+      "itens": [
+        {
+          "id": "itm_rpzq51qq03",
+          "nomeOriginal": "Coeficiente de osteoclastos",
+          "nome": "Coeficiente de osteoclastos"
+        },
+        {
+          "id": "itm_gzv0gwmxyk",
+          "nomeOriginal": "Grau de osteoporose",
+          "nome": "Grau de osteoporose"
+        },
+        {
+          "id": "itm_kqwtcjt75q",
+          "nomeOriginal": "Densidade mineral óssea",
+          "nome": "Densidade mineral óssea"
+        },
+        {
+          "id": "itm_n0prb7thdg",
+          "nomeOriginal": "Perda de cálcio",
+          "nome": "Perda de cálcio"
+        },
+        {
+          "id": "itm_5bnhx7mxq1",
+          "nomeOriginal": "Grau de hiperplasia óssea",
+          "nome": "Grau de hiperplasia óssea"
+        }
+      ]
+    },
+    {
+      "id": "sis_r455dxtm",
+      "nome": "Doença Óssea Reumatoide",
+      "nomeOriginal": "Doença Óssea Reumatoide",
+      "perfis": [
+        "f",
+        "m"
+      ],
+      "itens": [
+        {
+          "id": "itm_a80x8rw9vk",
+          "nomeOriginal": "Coeficiente de osteoporose",
+          "nome": "Coeficiente de osteoporose"
+        },
+        {
+          "id": "itm_vvtm9pzpce",
+          "nomeOriginal": "Coeficiente de reumatismo",
+          "nome": "Coeficiente de reumatismo"
+        },
+        {
+          "id": "itm_6xr8cezybk",
+          "nomeOriginal": "Calcificação coluna cervical",
+          "nome": "Calcificação coluna cervical"
+        },
+        {
+          "id": "itm_mxxa2cwndz",
+          "nomeOriginal": "Calcificação coluna lombar",
+          "nome": "Calcificação coluna lombar"
+        },
+        {
+          "id": "itm_w9mcwrz8kr",
+          "nomeOriginal": "Coeficiente de hiperplasia óssea",
+          "nome": "Coeficiente de hiperplasia óssea"
+        }
+      ]
+    },
+    {
+      "id": "sis_3nnhdxqd",
+      "nome": "Índice de Crescimento Ósseo",
+      "nomeOriginal": "Índice de Crescimento Ósseo",
+      "perfis": [
+        "f",
+        "m"
+      ],
+      "itens": [
+        {
+          "id": "itm_9wm4m9hdmb",
+          "nomeOriginal": "Fosfatase alcalina óssea",
+          "nome": "Fosfatase alcalina óssea"
+        },
+        {
+          "id": "itm_ywy757q15q",
+          "nomeOriginal": "Osteocalcina",
+          "nome": "Osteocalcina"
+        },
+        {
+          "id": "itm_s0kbf1xxzf",
+          "nomeOriginal": "Consolidação dos ossos longos",
+          "nome": "Consolidação dos ossos longos"
+        },
+        {
+          "id": "itm_r9x7hqtf2f",
+          "nomeOriginal": "Consolidação da cartilagem dos ossos curtos",
+          "nome": "Consolidação da cartilagem dos ossos curtos"
+        },
+        {
+          "id": "itm_vz0cxegbb8",
+          "nomeOriginal": "Linha epifisária",
+          "nome": "Linha epifisária"
+        }
+      ]
+    },
+    {
+      "id": "sis_p0gj8ddz",
+      "nome": "Glicemia",
+      "nomeOriginal": "Glicemia",
+      "perfis": [
+        "f",
+        "m"
+      ],
+      "itens": [
+        {
+          "id": "itm_xh5cwc9y6f",
+          "nomeOriginal": "Coeficiente de glicose no sangue",
+          "nome": "Coeficiente de glicose no sangue"
+        },
+        {
+          "id": "itm_gx166h1t4n",
+          "nomeOriginal": "Coeficiente de glicose na urina",
+          "nome": "Coeficiente de glicose na urina"
+        },
+        {
+          "id": "itm_cdv1vsy54d",
+          "nomeOriginal": "Coeficiente de secreção de insulina",
+          "nome": "Coeficiente de secreção de insulina"
+        }
+      ]
+    },
+    {
+      "id": "sis_8t9rm7d8",
+      "nome": "Oligoelementos",
+      "nomeOriginal": "Oligoelementos",
+      "perfis": [
+        "f",
+        "m"
+      ],
+      "itens": [
+        {
+          "id": "itm_hp6y4gpcs3",
+          "nomeOriginal": "Cálcio",
+          "nome": "Cálcio"
+        },
+        {
+          "id": "itm_z48fbbe8v6",
+          "nomeOriginal": "Ferro",
+          "nome": "Ferro"
+        },
+        {
+          "id": "itm_crqn47f8et",
+          "nomeOriginal": "Zinco",
+          "nome": "Zinco"
+        },
+        {
+          "id": "itm_av6fsdjsex",
+          "nomeOriginal": "Selênio",
+          "nome": "Selênio"
+        },
+        {
+          "id": "itm_mwcjxcpwhm",
+          "nomeOriginal": "Fósforo",
+          "nome": "Fósforo"
+        },
+        {
+          "id": "itm_6p68nzmjaq",
+          "nomeOriginal": "Potássio",
+          "nome": "Potássio"
+        },
+        {
+          "id": "itm_jmanbde2qy",
+          "nomeOriginal": "Magnésio",
+          "nome": "Magnésio"
+        },
+        {
+          "id": "itm_har1metb7k",
+          "nomeOriginal": "Cobre",
+          "nome": "Cobre"
+        },
+        {
+          "id": "itm_yf8j60x00c",
+          "nomeOriginal": "Cobalto",
+          "nome": "Cobalto"
+        },
+        {
+          "id": "itm_ngch38an9t",
+          "nomeOriginal": "Manganês",
+          "nome": "Manganês"
+        },
+        {
+          "id": "itm_9qbwy10q6d",
+          "nomeOriginal": "Iodo",
+          "nome": "Iodo"
+        },
+        {
+          "id": "itm_6jyx5wvyxx",
+          "nomeOriginal": "Níquel",
+          "nome": "Níquel"
+        },
+        {
+          "id": "itm_5e85jgf7ge",
+          "nomeOriginal": "Flúor",
+          "nome": "Flúor"
+        },
+        {
+          "id": "itm_a9a8d8fjxw",
+          "nomeOriginal": "Molibdênio",
+          "nome": "Molibdênio"
+        },
+        {
+          "id": "itm_5sfgsrsb8w",
+          "nomeOriginal": "Vanádio",
+          "nome": "Vanádio"
+        },
+        {
+          "id": "itm_4f7yvntaam",
+          "nomeOriginal": "Estanho",
+          "nome": "Estanho"
+        },
+        {
+          "id": "itm_gcsrxejeat",
+          "nomeOriginal": "Silício",
+          "nome": "Silício"
+        },
+        {
+          "id": "itm_jcb8xcp29y",
+          "nomeOriginal": "Estrôncio",
+          "nome": "Estrôncio"
+        },
+        {
+          "id": "itm_qjm4kcwt84",
+          "nomeOriginal": "Boro",
+          "nome": "Boro"
+        }
+      ]
+    },
+    {
+      "id": "sis_mfxe3qw4",
+      "nome": "Vitaminas",
+      "nomeOriginal": "Vitaminas",
+      "perfis": [
+        "f",
+        "m"
+      ],
+      "itens": [
+        {
+          "id": "itm_cgqvay4cz7",
+          "nomeOriginal": "Vitamina A",
+          "nome": "Vitamina A"
+        },
+        {
+          "id": "itm_7stdaxt7nq",
+          "nomeOriginal": "Vitamina B1",
+          "nome": "Vitamina B1"
+        },
+        {
+          "id": "itm_vbmsnjd97v",
+          "nomeOriginal": "Vitamina B2",
+          "nome": "Vitamina B2"
+        },
+        {
+          "id": "itm_h62d3ta60z",
+          "nomeOriginal": "Vitamina B3",
+          "nome": "Vitamina B3"
+        },
+        {
+          "id": "itm_bkqv5b13rv",
+          "nomeOriginal": "Vitamina B6",
+          "nome": "Vitamina B6"
+        },
+        {
+          "id": "itm_71dnz8sa4g",
+          "nomeOriginal": "Vitamina B12",
+          "nome": "Vitamina B12"
+        },
+        {
+          "id": "itm_6051y0e420",
+          "nomeOriginal": "Vitamina C",
+          "nome": "Vitamina C"
+        },
+        {
+          "id": "itm_atd0gq0fn7",
+          "nomeOriginal": "Vitamina D3",
+          "nome": "Vitamina D3"
+        },
+        {
+          "id": "itm_gycwb57mvd",
+          "nomeOriginal": "Vitamina E",
+          "nome": "Vitamina E"
+        },
+        {
+          "id": "itm_022k5rxn99",
+          "nomeOriginal": "Vitamina K",
+          "nome": "Vitamina K"
+        }
+      ]
+    },
+    {
+      "id": "sis_hpkdnwmv",
+      "nome": "Aminoácidos",
+      "nomeOriginal": "Aminoácidos",
+      "perfis": [
+        "f",
+        "m"
+      ],
+      "itens": [
+        {
+          "id": "itm_ky52j0mgrd",
+          "nomeOriginal": "Lisina",
+          "nome": "Lisina"
+        },
+        {
+          "id": "itm_3j714myccb",
+          "nomeOriginal": "Triptofano",
+          "nome": "Triptofano"
+        },
+        {
+          "id": "itm_74s4s65ct8",
+          "nomeOriginal": "Fenilalanina",
+          "nome": "Fenilalanina"
+        },
+        {
+          "id": "itm_vn2nhm0eqm",
+          "nomeOriginal": "Metionina",
+          "nome": "Metionina"
+        },
+        {
+          "id": "itm_8m87e8tdkp",
+          "nomeOriginal": "Treonina",
+          "nome": "Treonina"
+        },
+        {
+          "id": "itm_6zsnt216e6",
+          "nomeOriginal": "Isoleucina",
+          "nome": "Isoleucina"
+        },
+        {
+          "id": "itm_zb09j2bq3c",
+          "nomeOriginal": "Leucina",
+          "nome": "Leucina"
+        },
+        {
+          "id": "itm_773sy79dda",
+          "nomeOriginal": "Valina",
+          "nome": "Valina"
+        },
+        {
+          "id": "itm_ztrfk6kzwc",
+          "nomeOriginal": "Histidina",
+          "nome": "Histidina"
+        },
+        {
+          "id": "itm_27b5qfe1fr",
+          "nomeOriginal": "Arginina",
+          "nome": "Arginina"
+        }
+      ]
+    },
+    {
+      "id": "sis_n2fa4km0",
+      "nome": "Coenzimas",
+      "nomeOriginal": "Coenzimas",
+      "perfis": [
+        "f",
+        "m"
+      ],
+      "itens": [
+        {
+          "id": "itm_rv1bk4h66v",
+          "nomeOriginal": "Nicotinamida",
+          "nome": "Nicotinamida"
+        },
+        {
+          "id": "itm_v8h608t80p",
+          "nomeOriginal": "Biotina",
+          "nome": "Biotina"
+        },
+        {
+          "id": "itm_xq1httm6t9",
+          "nomeOriginal": "Ácido pantotênico",
+          "nome": "Ácido pantotênico"
+        },
+        {
+          "id": "itm_41kgxktq27",
+          "nomeOriginal": "Ácido fólico",
+          "nome": "Ácido fólico"
+        },
+        {
+          "id": "itm_qdtkazx4c5",
+          "nomeOriginal": "Coenzima Q10",
+          "nome": "Coenzima Q10"
+        },
+        {
+          "id": "itm_8tb2hzt7pv",
+          "nomeOriginal": "Glutationa",
+          "nome": "Glutationa"
+        }
+      ]
+    },
+    {
+      "id": "sis_wqf0nk3y",
+      "nome": "Ácidos Graxos",
+      "nomeOriginal": "Ácidos Graxos",
+      "perfis": [
+        "f",
+        "m"
+      ],
+      "itens": [
+        {
+          "id": "itm_g3aggep3w1",
+          "nomeOriginal": "Ácido linoleico",
+          "nome": "Ácido linoleico"
+        },
+        {
+          "id": "itm_yv6kzz5z91",
+          "nomeOriginal": "Ácido α-linolênico",
+          "nome": "Ácido α-linolênico"
+        },
+        {
+          "id": "itm_ht8g5py65e",
+          "nomeOriginal": "Ácido γ-linolênico",
+          "nome": "Ácido γ-linolênico"
+        },
+        {
+          "id": "itm_nrgh3cv7r1",
+          "nomeOriginal": "Ácido araquidônico",
+          "nome": "Ácido araquidônico"
+        }
+      ]
+    },
+    {
+      "id": "sis_0ckvbncz",
+      "nome": "Sistema Endócrino",
+      "nomeOriginal": "Sistema Endócrino",
+      "perfis": [
+        "f",
+        "m"
+      ],
+      "itens": [
+        {
+          "id": "itm_mt4ss4ke8p",
+          "nomeOriginal": "Índice de secreção da tireoide",
+          "nome": "Índice de secreção da tireoide"
+        },
+        {
+          "id": "itm_xcskxph5ct",
+          "nomeOriginal": "Índice de secreção do paratormônio",
+          "nome": "Índice de secreção do paratormônio"
+        },
+        {
+          "id": "itm_jq3p66bd2f",
+          "nomeOriginal": "Índice das glândulas suprarrenais",
+          "nome": "Índice das glândulas suprarrenais"
+        },
+        {
+          "id": "itm_3xk9db2365",
+          "nomeOriginal": "Índice de secreção da hipófise",
+          "nome": "Índice de secreção da hipófise"
+        },
+        {
+          "id": "itm_wa6drvahzb",
+          "nomeOriginal": "Índice de secreção da pineal",
+          "nome": "Índice de secreção da pineal"
+        },
+        {
+          "id": "itm_s3f1e5dhja",
+          "nomeOriginal": "Índice de secreção do timo",
+          "nome": "Índice de secreção do timo"
+        },
+        {
+          "id": "itm_j11a6a5904",
+          "nomeOriginal": "Índice de secreção glandular",
+          "nome": "Índice de secreção glandular"
+        }
+      ]
+    },
+    {
+      "id": "sis_hbjgbbn0",
+      "nome": "Sistema Imunológico",
+      "nomeOriginal": "Sistema Imunológico",
+      "perfis": [
+        "f",
+        "m"
+      ],
+      "itens": [
+        {
+          "id": "itm_st5krvbgak",
+          "nomeOriginal": "Índice dos linfonodos",
+          "nome": "Índice dos linfonodos"
+        },
+        {
+          "id": "itm_0anp4t54h2",
+          "nomeOriginal": "Índice imune das amígdalas",
+          "nome": "Índice imune das amígdalas"
+        },
+        {
+          "id": "itm_n2wehwdndk",
+          "nomeOriginal": "Índice da medula óssea",
+          "nome": "Índice da medula óssea"
+        },
+        {
+          "id": "itm_hg186akzcz",
+          "nomeOriginal": "Índice do baço",
+          "nome": "Índice do baço"
+        },
+        {
+          "id": "itm_erbzq7dbnx",
+          "nomeOriginal": "Índice do timo",
+          "nome": "Índice do timo"
+        },
+        {
+          "id": "itm_ysk97tpjm8",
+          "nomeOriginal": "Índice de imunoglobulinas",
+          "nome": "Índice de imunoglobulinas"
+        },
+        {
+          "id": "itm_8p3xc2fk2b",
+          "nomeOriginal": "Índice imune das mucosas",
+          "nome": "Índice imune das mucosas"
+        },
+        {
+          "id": "itm_40kf34tbea",
+          "nomeOriginal": "Índice de imunidade do trato respiratório",
+          "nome": "Índice de imunidade do trato respiratório"
+        },
+        {
+          "id": "itm_3kf3xbqt33",
+          "nomeOriginal": "Índice de imunidade gastrointestinal",
+          "nome": "Índice de imunidade gastrointestinal"
+        }
+      ]
+    },
+    {
+      "id": "sis_v4jsp0fn",
+      "nome": "Tireoide",
+      "nomeOriginal": "Tireoide",
+      "perfis": [
+        "f",
+        "m"
+      ],
+      "itens": [
+        {
+          "id": "itm_jd3swmn95f",
+          "nomeOriginal": "Tiroxina livre (T4L)",
+          "nome": "Tiroxina livre (T4L)"
+        },
+        {
+          "id": "itm_nxk0249v7c",
+          "nomeOriginal": "Tireoglobulina",
+          "nome": "Tireoglobulina"
+        },
+        {
+          "id": "itm_sv2tjkam0h",
+          "nomeOriginal": "Os anticorpos anti- tireoglobulina",
+          "nome": "Anticorpos antitireoglobulina"
+        },
+        {
+          "id": "itm_a9brkyn2k0",
+          "nomeOriginal": "Triiodotironina (T3)",
+          "nome": "Triiodotironina (T3)"
+        }
+      ]
+    },
+    {
+      "id": "sis_8pz44sa6",
+      "nome": "Toxinas",
+      "nomeOriginal": "Toxinas",
+      "perfis": [
+        "f",
+        "m"
+      ],
+      "itens": [
+        {
+          "id": "itm_0xn7gvdq25",
+          "nomeOriginal": "Bebidas estimulantes",
+          "nome": "Bebidas estimulantes"
+        },
+        {
+          "id": "itm_s1kf40tmxm",
+          "nomeOriginal": "Tabaco / nicotina",
+          "nome": "Tabaco / nicotina"
+        },
+        {
+          "id": "itm_yds1xgtz54",
+          "nomeOriginal": "Radiação eletromagnética",
+          "nome": "Radiação eletromagnética"
+        },
+        {
+          "id": "itm_xkrptfkpze",
+          "nomeOriginal": "Resíduos tóxicos de pesticida",
+          "nome": "Resíduos tóxicos de pesticida"
+        }
+      ]
+    },
+    {
+      "id": "sis_7exbkhgp",
+      "nome": "Metais Pesados",
+      "nomeOriginal": "Metais Pesados",
+      "perfis": [
+        "f",
+        "m"
+      ],
+      "itens": [
+        {
+          "id": "itm_pta0fhxf9r",
+          "nomeOriginal": "Chumbo",
+          "nome": "Chumbo"
+        },
+        {
+          "id": "itm_ghychbk0p3",
+          "nomeOriginal": "Mercúrio",
+          "nome": "Mercúrio"
+        },
+        {
+          "id": "itm_dfckz9wp5w",
+          "nomeOriginal": "Cádmio",
+          "nome": "Cádmio"
+        },
+        {
+          "id": "itm_rcjkas0006",
+          "nomeOriginal": "Cromo",
+          "nome": "Cromo"
+        },
+        {
+          "id": "itm_reebmmdvft",
+          "nomeOriginal": "Arsênio",
+          "nome": "Arsênio"
+        },
+        {
+          "id": "itm_3fxxg4hqx5",
+          "nomeOriginal": "Antimônio",
+          "nome": "Antimônio"
+        },
+        {
+          "id": "itm_gsksdx5brk",
+          "nomeOriginal": "Tálio",
+          "nome": "Tálio"
+        },
+        {
+          "id": "itm_5yttprhd9r",
+          "nomeOriginal": "Alumínio",
+          "nome": "Alumínio"
+        }
+      ]
+    },
+    {
+      "id": "sis_p3r414se",
+      "nome": "Alergias",
+      "nomeOriginal": "Alergias",
+      "perfis": [
+        "f",
+        "m"
+      ],
+      "itens": [
+        {
+          "id": "itm_m8mywg01gr",
+          "nomeOriginal": "Índice de alergia a medicamentos",
+          "nome": "Índice de alergia a medicamentos"
+        },
+        {
+          "id": "itm_r7wm46fegn",
+          "nomeOriginal": "Índice de alergia a álcool",
+          "nome": "Índice de alergia a álcool"
+        },
+        {
+          "id": "itm_20s67z2jb8",
+          "nomeOriginal": "Índice de alergia a pólen",
+          "nome": "Índice de alergia a pólen"
+        },
+        {
+          "id": "itm_6dkmt228z2",
+          "nomeOriginal": "Índice de alergia a injeções",
+          "nome": "Índice de alergia a injeções"
+        },
+        {
+          "id": "itm_5gx1m5q2cc",
+          "nomeOriginal": "Índice de alergia a tinta",
+          "nome": "Índice de alergia a tinta"
+        },
+        {
+          "id": "itm_dge28me2ky",
+          "nomeOriginal": "Índice de alergia a poeira",
+          "nome": "Índice de alergia a poeira"
+        },
+        {
+          "id": "itm_k2g1140z2p",
+          "nomeOriginal": "Índice de alergia a fumaça",
+          "nome": "Índice de alergia a fumaça"
+        },
+        {
+          "id": "itm_mhyzqc521k",
+          "nomeOriginal": "Índice de alergia a tintura de cabelo",
+          "nome": "Índice de alergia a tintura de cabelo"
+        },
+        {
+          "id": "itm_p8tngrq1tp",
+          "nomeOriginal": "Índice de alergia a frutos do mar",
+          "nome": "Índice de alergia a frutos do mar"
+        },
+        {
+          "id": "itm_j924axhqhk",
+          "nomeOriginal": "Índice de alergia a leite",
+          "nome": "Índice de alergia a leite"
+        },
+        {
+          "id": "itm_rhy3hh4ewf",
+          "nomeOriginal": "fibra química",
+          "nome": "Índice de alergia a fibra química"
+        },
+        {
+          "id": "itm_b6911nzhdg",
+          "nomeOriginal": "Índice alergia de contato",
+          "nome": "Índice alergia de contato"
+        },
+        {
+          "id": "itm_swxzkhbm95",
+          "nomeOriginal": "Alergia a acessorios de metal",
+          "nome": "Alergia a acessórios de metal"
+        }
+      ]
+    },
+    {
+      "id": "sis_p86bnarm",
+      "nome": "Obesidade",
+      "nomeOriginal": "Obesidade",
+      "perfis": [
+        "f",
+        "m"
+      ],
+      "itens": [
+        {
+          "id": "itm_gwwcrzmpwb",
+          "nomeOriginal": "Coeficiente de metabolismo lipídico anormal",
+          "nome": "Coeficiente de metabolismo lipídico anormal"
+        },
+        {
+          "id": "itm_q2c8k68sn3",
+          "nomeOriginal": "Coeficiente de alteração do tecido adiposo marrom",
+          "nome": "Coeficiente de alteração do tecido adiposo marrom"
+        },
+        {
+          "id": "itm_m5exvedmj8",
+          "nomeOriginal": "Coeficiente de hiperinsulinemia",
+          "nome": "Coeficiente de hiperinsulinemia"
+        },
+        {
+          "id": "itm_48tf274crg",
+          "nomeOriginal": "Coeficiente de alteração do núcleo hipotalâmico",
+          "nome": "Coeficiente de alteração do núcleo hipotalâmico"
+        },
+        {
+          "id": "itm_dx02r2vdph",
+          "nomeOriginal": "Coeficiente de triglicerídeos anormais",
+          "nome": "Coeficiente de triglicerídeos anormais"
+        }
+      ]
+    },
+    {
+      "id": "sis_40swb4v3",
+      "nome": "Pele",
+      "nomeOriginal": "Pele",
+      "perfis": [
+        "f",
+        "m"
+      ],
+      "itens": [
+        {
+          "id": "itm_ak6h7ap7fq",
+          "nomeOriginal": "Índice de colágeno da pele",
+          "nome": "Índice de colágeno da pele"
+        },
+        {
+          "id": "itm_2b8ct19fd4",
+          "nomeOriginal": "Índice de oleosidade da pele",
+          "nome": "Índice de oleosidade da pele"
+        },
+        {
+          "id": "itm_cebnt0qhcj",
+          "nomeOriginal": "Índice de imunidade da pele",
+          "nome": "Índice de imunidade da pele"
+        },
+        {
+          "id": "itm_ybv5kjgczm",
+          "nomeOriginal": "Índice de hidratação da pele",
+          "nome": "Índice de hidratação da pele"
+        },
+        {
+          "id": "itm_zmhd61c9k5",
+          "nomeOriginal": "Perda de hidratação da pele",
+          "nome": "Perda de hidratação da pele"
+        },
+        {
+          "id": "itm_yg87pepr29",
+          "nomeOriginal": "Índice de elasticidade da pele",
+          "nome": "Índice de elasticidade da pele"
+        },
+        {
+          "id": "itm_5c23gtj8rf",
+          "nomeOriginal": "Índice de melanina da pele",
+          "nome": "Índice de melanina da pele"
+        },
+        {
+          "id": "itm_her48b5cmy",
+          "nomeOriginal": "Índice de queratinização da pele",
+          "nome": "Índice de queratinização da pele"
+        },
+        {
+          "id": "itm_sfcyjn0ezc",
+          "nomeOriginal": "Índice dos radicais livres da pele",
+          "nome": "Índice dos radicais livres da pele"
+        },
+        {
+          "id": "itm_449f0zjxtn",
+          "nomeOriginal": "Índice de dilatação dos vasos sanguÍneos da pele",
+          "nome": "Índice de dilatação dos vasos sanguíneos da pele"
+        }
+      ]
+    },
+    {
+      "id": "sis_p6rpf1nn",
+      "nome": "Olhos",
+      "nomeOriginal": "Olhos",
+      "perfis": [
+        "f",
+        "m"
+      ],
+      "itens": [
+        {
+          "id": "itm_5961t1ndv8",
+          "nomeOriginal": "Bolsas sob os olhos",
+          "nome": "Bolsas sob os olhos"
+        },
+        {
+          "id": "itm_4hadnvgjyq",
+          "nomeOriginal": "Rugas nos olhos (colágeno)",
+          "nome": "Rugas nos olhos (colágeno)"
+        },
+        {
+          "id": "itm_r4afhm7nre",
+          "nomeOriginal": "Olheiras",
+          "nome": "Olheiras"
+        },
+        {
+          "id": "itm_8pcg6fn0sw",
+          "nomeOriginal": "Flacidez",
+          "nome": "Flacidez"
+        },
+        {
+          "id": "itm_hq8n33dp0k",
+          "nomeOriginal": "Edema",
+          "nome": "Edema"
+        },
+        {
+          "id": "itm_85gsj6ecfy",
+          "nomeOriginal": "Atividade celular dos olhos",
+          "nome": "Atividade celular dos olhos"
+        },
+        {
+          "id": "itm_e7tx1hq67r",
+          "nomeOriginal": "Fadiga visual",
+          "nome": "Fadiga visual"
+        },
+        {
+          "id": "itm_cjf0v8pv9y",
+          "nomeOriginal": "Obstrução linfática",
+          "nome": "Obstrução linfática"
+        }
+      ]
+    },
+    {
+      "id": "sis_dxcs92kv",
+      "nome": "Colágeno",
+      "nomeOriginal": "Colágeno",
+      "perfis": [
+        "f",
+        "m"
+      ],
+      "itens": [
+        {
+          "id": "itm_taxzmv3f96",
+          "nomeOriginal": "Olhos",
+          "nome": "Olhos"
+        },
+        {
+          "id": "itm_k0y9s83nsf",
+          "nomeOriginal": "Dentes",
+          "nome": "Dentes"
+        },
+        {
+          "id": "itm_jb3qyz6dg3",
+          "nomeOriginal": "Cabelo e pele",
+          "nome": "Cabelo e pele"
+        },
+        {
+          "id": "itm_bvrkgbced4",
+          "nomeOriginal": "Sistema endócrino",
+          "nome": "Sistema endócrino"
+        },
+        {
+          "id": "itm_ssek1x6xp1",
+          "nomeOriginal": "Sistema circulatório",
+          "nome": "Sistema circulatório"
+        },
+        {
+          "id": "itm_zhsk5k5qs2",
+          "nomeOriginal": "Sistema digestivo",
+          "nome": "Sistema digestivo"
+        },
+        {
+          "id": "itm_arcb7zqv3z",
+          "nomeOriginal": "Sistema imunológico",
+          "nome": "Sistema imunológico"
+        },
+        {
+          "id": "itm_mkjy4kpz5h",
+          "nomeOriginal": "Sistema locomotor",
+          "nome": "Sistema locomotor"
+        },
+        {
+          "id": "itm_gp9vm85ajc",
+          "nomeOriginal": "Tecido muscular",
+          "nome": "Tecido muscular"
+        },
+        {
+          "id": "itm_fyqba1j159",
+          "nomeOriginal": "Metabolismo de gorduras",
+          "nome": "Metabolismo de gorduras"
+        },
+        {
+          "id": "itm_59b16h58ky",
+          "nomeOriginal": "Sistema reprodutor",
+          "nome": "Sistema reprodutor"
+        },
+        {
+          "id": "itm_2n0cn4dk3e",
+          "nomeOriginal": "Sistema nervoso",
+          "nome": "Sistema nervoso"
+        },
+        {
+          "id": "itm_vw5kaqra6s",
+          "nomeOriginal": "Esqueleto",
+          "nome": "Esqueleto"
+        },
+        {
+          "id": "itm_wwd09z0vm6",
+          "nomeOriginal": "Desintoxicação e metabolismo",
+          "nome": "Desintoxicação e metabolismo"
+        }
+      ]
+    },
+    {
+      "id": "sis_v3m92y9y",
+      "nome": "Meridianos",
+      "nomeOriginal": "Meridianos",
+      "perfis": [
+        "f",
+        "m"
+      ],
+      "itens": [
+        {
+          "id": "itm_gj1czef15e",
+          "nomeOriginal": "Meridiano do Pulmão (Tai Yin da mão)",
+          "nome": "Meridiano do Pulmão (Tai Yin da mão)"
+        },
+        {
+          "id": "itm_e3j3779ne7",
+          "nomeOriginal": "Meridiano do Intestino Grosso (Yang Ming da mão)",
+          "nome": "Meridiano do Intestino Grosso (Yang Ming da mão)"
+        },
+        {
+          "id": "itm_c4j071wc57",
+          "nomeOriginal": "Meridiano do Estômago (Yang Ming do pé)",
+          "nome": "Meridiano do Estômago (Yang Ming do pé)"
+        },
+        {
+          "id": "itm_7wzwed47nj",
+          "nomeOriginal": "Meridiano do Baço-Pâncreas (Tai Yin do pé)",
+          "nome": "Meridiano do Baço-Pâncreas (Tai Yin do pé)"
+        },
+        {
+          "id": "itm_p1q4szkq15",
+          "nomeOriginal": "Meridiano do Coração (Shao Yin da mão)",
+          "nome": "Meridiano do Coração (Shao Yin da mão)"
+        },
+        {
+          "id": "itm_3skbcbcdz3",
+          "nomeOriginal": "Meridiano do Intestino Delgado (Tai Yang da mão)",
+          "nome": "Meridiano do Intestino Delgado (Tai Yang da mão)"
+        },
+        {
+          "id": "itm_5etez81w50",
+          "nomeOriginal": "Meridiano da Bexiga (Tai Yang do pé)",
+          "nome": "Meridiano da Bexiga (Tai Yang do pé)"
+        },
+        {
+          "id": "itm_vnjk7kbxe1",
+          "nomeOriginal": "Meridiano do Rim (Shao Yin do pé)",
+          "nome": "Meridiano do Rim (Shao Yin do pé)"
+        },
+        {
+          "id": "itm_x2m8ds4zgk",
+          "nomeOriginal": "Meridiano do Pericárdio (Jue Yin da mão)",
+          "nome": "Meridiano do Pericárdio (Jue Yin da mão)"
+        },
+        {
+          "id": "itm_yk50ph3bbf",
+          "nomeOriginal": "Meridiano do Triplo Aquecedor (Shao Yang da mão)",
+          "nome": "Meridiano do Triplo Aquecedor (Shao Yang da mão)"
+        },
+        {
+          "id": "itm_fwt8s4pxqc",
+          "nomeOriginal": "Meridiano da Vesícula Biliar (Shao Yang do pé)",
+          "nome": "Meridiano da Vesícula Biliar (Shao Yang do pé)"
+        },
+        {
+          "id": "itm_c0hn8hqpgq",
+          "nomeOriginal": "Meridiano do Fígado (Jue Yin do pé)",
+          "nome": "Meridiano do Fígado (Jue Yin do pé)"
+        },
+        {
+          "id": "itm_sfmtfetz39",
+          "nomeOriginal": "Vaso Concepção (Ren Mai)",
+          "nome": "Vaso Concepção (Ren Mai)"
+        },
+        {
+          "id": "itm_m38xf66jmr",
+          "nomeOriginal": "Vaso Governador (Du Mai)",
+          "nome": "Vaso Governador (Du Mai)"
+        },
+        {
+          "id": "itm_pndm06ek0j",
+          "nomeOriginal": "Vaso Penetrador (Chong Mai)",
+          "nome": "Vaso Penetrador (Chong Mai)"
+        },
+        {
+          "id": "itm_4vghts01ge",
+          "nomeOriginal": "Vaso da Cintura (Dai Mai)",
+          "nome": "Vaso da Cintura (Dai Mai)"
+        }
+      ]
+    },
+    {
+      "id": "sis_4hndv79b",
+      "nome": "Pulso Coração e Cérebro",
+      "nomeOriginal": "Pulso Coração e Cérebro",
+      "perfis": [
+        "f",
+        "m"
+      ],
+      "itens": [
+        {
+          "id": "itm_7r4gyc492f",
+          "nomeOriginal": "Índice sistólico",
+          "nome": "Índice sistólico"
+        },
+        {
+          "id": "itm_y9jf20asex",
+          "nomeOriginal": "Volume sistólico (VS)",
+          "nome": "Volume sistólico (VS)"
+        },
+        {
+          "id": "itm_nh9j13ke4s",
+          "nomeOriginal": "Resistência periférica (RPT)",
+          "nome": "Resistência periférica (RPT)"
+        },
+        {
+          "id": "itm_jt40cqkgph",
+          "nomeOriginal": "Coeficiente K da onda de pulso",
+          "nome": "Coeficiente K da onda de pulso"
+        },
+        {
+          "id": "itm_5mshk3agv0",
+          "nomeOriginal": "Saturação de oxigênio cerebrovascular (Sa)",
+          "nome": "Saturação de oxigênio cerebrovascular (Sa)"
+        },
+        {
+          "id": "itm_ts1r51w2a0",
+          "nomeOriginal": "Volume de oxigênio cerebrovascular (CaCO2)",
+          "nome": "Volume de oxigênio cerebrovascular (CaCO2)"
+        },
+        {
+          "id": "itm_ch44y41qv6",
+          "nomeOriginal": "Pressão de oxigênio cerebrovascular (PaO2)",
+          "nome": "Pressão de oxigênio cerebrovascular (PaO2)"
+        }
+      ]
+    },
+    {
+      "id": "sis_et6azdb9",
+      "nome": "Lipídios do Sangue",
+      "nomeOriginal": "Lipídios do Sangue",
+      "perfis": [
+        "f",
+        "m"
+      ],
+      "itens": [
+        {
+          "id": "itm_0vx8g32hq9",
+          "nomeOriginal": "Viscosidade do sangue",
+          "nome": "Viscosidade do sangue"
+        },
+        {
+          "id": "itm_1zy07xz659",
+          "nomeOriginal": "Colesterol total (CT)",
+          "nome": "Colesterol total (CT)"
+        },
+        {
+          "id": "itm_8w89acs470",
+          "nomeOriginal": "Triglicerídeos (TG)",
+          "nome": "Triglicerídeos (TG)"
+        },
+        {
+          "id": "itm_vf133xp2rm",
+          "nomeOriginal": "Gordura neutra (MB)",
+          "nome": "Gordura neutra (MB)"
+        },
+        {
+          "id": "itm_wtbgv5h2hp",
+          "nomeOriginal": "Complexo imune circulante (CIC)",
+          "nome": "Complexo imune circulante (CIC)"
+        },
+        {
+          "id": "itm_1crck90sfj",
+          "nomeOriginal": "Lipoproteína de alta densidade (HDL-C)",
+          "nome": "Lipoproteína de alta densidade (HDL-C)"
+        },
+        {
+          "id": "itm_508nrckekx",
+          "nomeOriginal": "Lipoproteína de baixa densidade (LDL-C)",
+          "nome": "Lipoproteína de baixa densidade (LDL-C)"
+        }
+      ]
+    },
+    {
+      "id": "sis_tmr0g6m1",
+      "nome": "Ginecologia",
+      "nomeOriginal": "Ginecologia",
+      "perfis": [
+        "f"
+      ],
+      "itens": [
+        {
+          "id": "itm_3e751smfz1",
+          "nomeOriginal": "Hormônio feminino",
+          "nome": "Hormônio feminino"
+        },
+        {
+          "id": "itm_h8etnk3z5n",
+          "nomeOriginal": "Gonadotrofina",
+          "nome": "Gonadotrofina"
+        },
+        {
+          "id": "itm_76a7ea3wbt",
+          "nomeOriginal": "Prolactina",
+          "nome": "Prolactina"
+        },
+        {
+          "id": "itm_gegw36nwd9",
+          "nomeOriginal": "Progesterona",
+          "nome": "Progesterona"
+        },
+        {
+          "id": "itm_94gvx7c4k4",
+          "nomeOriginal": "Coeficiente de vaginite",
+          "nome": "Coeficiente de vaginite"
+        },
+        {
+          "id": "itm_sjpje0gz2w",
+          "nomeOriginal": "Coeficiente de doença inflamatória pélvica",
+          "nome": "Coeficiente de doença inflamatória pélvica"
+        },
+        {
+          "id": "itm_as6c9aey85",
+          "nomeOriginal": "Coeficiente de cervicite",
+          "nome": "Coeficiente de cervicite"
+        },
+        {
+          "id": "itm_0hryq2hj8w",
+          "nomeOriginal": "Coeficiente de anexite",
+          "nome": "Coeficiente de anexite"
+        },
+        {
+          "id": "itm_vtfcmwxh0a",
+          "nomeOriginal": "Coeficiente de quistos nos ovarios",
+          "nome": "Coeficiente de cistos nos ovários"
+        }
+      ]
+    },
+    {
+      "id": "sis_9bjmh1vw",
+      "nome": "Mamas",
+      "nomeOriginal": "Mamas",
+      "perfis": [
+        "f"
+      ],
+      "itens": [
+        {
+          "id": "itm_arnf7dbqx7",
+          "nomeOriginal": "Coeficiente de hiperplasia mamária",
+          "nome": "Coeficiente de hiperplasia mamária"
+        },
+        {
+          "id": "itm_sc5aqnsn38",
+          "nomeOriginal": "Coeficiente de mastite aguda",
+          "nome": "Coeficiente de mastite aguda"
+        },
+        {
+          "id": "itm_0rchecjt5y",
+          "nomeOriginal": "Coeficiente de mastite crônica",
+          "nome": "Coeficiente de mastite crônica"
+        },
+        {
+          "id": "itm_4v1xaceqyq",
+          "nomeOriginal": "Coeficiente de desequilíbrio endócrino",
+          "nome": "Coeficiente de desequilíbrio endócrino"
+        },
+        {
+          "id": "itm_bv7eahepz0",
+          "nomeOriginal": "Coeficiente de fibroadenoma mamário",
+          "nome": "Coeficiente de fibroadenoma mamário"
+        }
+      ]
+    },
+    {
+      "id": "sis_b25v7cdc",
+      "nome": "Ciclo Menstrual",
+      "nomeOriginal": "Ciclo Menstrual",
+      "perfis": [
+        "f"
+      ],
+      "itens": [
+        {
+          "id": "itm_xzxyjrb4tm",
+          "nomeOriginal": "Hormônio beta",
+          "nome": "Hormônio beta"
+        },
+        {
+          "id": "itm_3da1wr6wbv",
+          "nomeOriginal": "Proteína reativa",
+          "nome": "Proteína reativa"
+        },
+        {
+          "id": "itm_77tvmm5y70",
+          "nomeOriginal": "Fibrinogênio",
+          "nome": "Fibrinogênio"
+        },
+        {
+          "id": "itm_2wehf6t12v",
+          "nomeOriginal": "Velocidade de sedimentação",
+          "nome": "Velocidade de sedimentação"
+        }
+      ]
+    },
+    {
+      "id": "sis_xyhhs366",
+      "nome": "Avaliação Física Básica",
+      "nomeOriginal": "Avaliação Física Básica",
+      "perfis": [
+        "f",
+        "m"
+      ],
+      "itens": [
+        {
+          "id": "itm_084wy6hfwv",
+          "nomeOriginal": "Capacidade de reação fisica",
+          "nome": "Capacidade de reação física"
+        },
+        {
+          "id": "itm_2ptdnzze53",
+          "nomeOriginal": "Capacidade cerebral",
+          "nome": "Capacidade cerebral"
+        },
+        {
+          "id": "itm_6n26bp290g",
+          "nomeOriginal": "Falta de água",
+          "nome": "Falta de água"
+        },
+        {
+          "id": "itm_z9cx9x25mb",
+          "nomeOriginal": "Hipóxia",
+          "nome": "Hipóxia"
+        },
+        {
+          "id": "itm_353b86x9an",
+          "nomeOriginal": "PH",
+          "nome": "pH"
+        }
+      ]
+    },
+    {
+      "id": "sis_ecm7wkny",
+      "nome": "Próstata",
+      "nomeOriginal": "Próstata",
+      "perfis": [
+        "m"
+      ],
+      "itens": [
+        {
+          "id": "itm_e786v9ympv",
+          "nomeOriginal": "Grau de hiperplasia da próstata",
+          "nome": "Grau de hiperplasia da próstata"
+        },
+        {
+          "id": "itm_90r74gwrt3",
+          "nomeOriginal": "Grau de calcificação da próstata",
+          "nome": "Grau de calcificação da próstata"
+        },
+        {
+          "id": "itm_wwpafec4em",
+          "nomeOriginal": "Prostatite",
+          "nome": "Prostatite"
+        }
+      ]
+    },
+    {
+      "id": "sis_pqj1pbh2",
+      "nome": "Função Sexual Masculina",
+      "nomeOriginal": "Função Sexual Masculina",
+      "perfis": [
+        "m"
+      ],
+      "itens": [
+        {
+          "id": "itm_hrb2c01gq7",
+          "nomeOriginal": "Testosterona",
+          "nome": "Testosterona"
+        },
+        {
+          "id": "itm_z05m1dsphh",
+          "nomeOriginal": "Gonadotrofinaa",
+          "nome": "Gonadotrofina"
+        },
+        {
+          "id": "itm_e3fpfyey3t",
+          "nomeOriginal": "Transmissor da ereção",
+          "nome": "Transmissor da ereção"
+        }
+      ]
+    },
+    {
+      "id": "sis_ehn3ez6v",
+      "nome": "Esperma e Sêmen",
+      "nomeOriginal": "Esperma e Sêmen",
+      "perfis": [
+        "m"
+      ],
+      "itens": [
+        {
+          "id": "itm_358t1dbay5",
+          "nomeOriginal": "Volume de sêmen",
+          "nome": "Volume de sêmen"
+        },
+        {
+          "id": "itm_592c7z5zdh",
+          "nomeOriginal": "Tempo de liquefação",
+          "nome": "Tempo de liquefação"
+        },
+        {
+          "id": "itm_1by6dw2tme",
+          "nomeOriginal": "Número de espermatozóides",
+          "nome": "Número de espermatozoides"
+        },
+        {
+          "id": "itm_d7rrcz5yje",
+          "nomeOriginal": "Taxa de motilidade do esperma",
+          "nome": "Taxa de motilidade do esperma"
+        }
+      ]
+    }
+  ]
+}
