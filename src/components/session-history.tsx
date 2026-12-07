@@ -66,7 +66,7 @@ export function SessionHistory({ perfilId, currentId }: { perfilId: string; curr
   if (sessions.status === "error") return <ErrorState error={sessions.error} onRetry={sessions.retry} />;
   const list = sessions.data;
   if (!list.length) {
-    return <Empty title="Nenhuma sessão concluída">Inicie uma simulação temporizada para criar a primeira sessão deste perfil.</Empty>;
+    return <Empty title="Nenhuma sessão concluída">Inicie uma sessão para registrar o primeiro resultado deste paciente.</Empty>;
   }
   const collide = sameMinuteIds(list);
   return (
@@ -78,7 +78,7 @@ export function SessionHistory({ perfilId, currentId }: { perfilId: string; curr
       ) : (
         <p className="text-sm text-muted">A comparação fica disponível com duas ou mais sessões.</p>
       )}
-      <ol className="divide-y divide-line rounded-lg border border-line bg-surface" aria-label="Histórico de sessões, da mais recente para a mais antiga">
+      <ol className="divide-y divide-line overflow-hidden rounded-[22px] bg-surface shadow-soft ring-1 ring-line/80" aria-label="Histórico de sessões, da mais recente para a mais antiga">
         {list.map((s) => (
           <li key={s.id} className={`flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2.5 ${s.id === currentId ? "bg-mint/60" : ""}`}>
             <div className="min-w-0 flex-1">
@@ -105,7 +105,7 @@ export function SessionHistory({ perfilId, currentId }: { perfilId: string; curr
                 title="Excluir esta sessão?"
                 description={
                   <p>
-                    A sessão <strong>{s.codigo}</strong> de {formatDateTimeSec(s.data)} ({s.totalItens} itens) e seus comentários serão excluídos deste navegador. O perfil e as outras sessões não são afetados. Esta ação não pode ser desfeita.
+                    A sessão <strong>{s.codigo}</strong> de {formatDateTimeSec(s.data)} ({s.totalItens} itens) e seus comentários serão excluídos deste navegador. O paciente e as outras sessões não são afetados. Esta ação não pode ser desfeita.
                   </p>
                 }
                 confirmLabel="Excluir sessão"

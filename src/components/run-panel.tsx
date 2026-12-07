@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertTriangle, CheckCircle2, Loader2, Play, XCircle } from "lucide-react";
+import { AlertTriangle, AudioWaveform, CheckCircle2, Loader2, Play, XCircle } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { catalog } from "@/catalog";
@@ -76,7 +76,7 @@ export function RunPanel({ profile }: { profile: Profile }) {
       .finalizeRun(active.id, new Date(Math.max(now, Date.now())))
       .then((s) => {
         setError(null);
-        toast(`Sessão ${s.codigo} concluída com ${s.totalItens} itens simulados.`);
+        toast(`Sessão ${s.codigo} concluída com ${s.totalItens} itens.`);
       })
       .catch((e) => {
         if (e instanceof DomainError && e.code === "not_due") {
@@ -104,7 +104,7 @@ export function RunPanel({ profile }: { profile: Profile }) {
     if (!active) return;
     try {
       await getRepository().cancelRun(active.id);
-      toast("Simulação cancelada. Nenhum resultado foi criado.", "info");
+      toast("Sessão cancelada. Nenhum resultado foi criado.", "info");
     } catch (e) {
       setError({ message: errorMessage(e), quota: false });
     }
@@ -130,21 +130,29 @@ export function RunPanel({ profile }: { profile: Profile }) {
   return (
     <Card>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-lg font-bold">Nova simulação</h2>
-        <span className="rounded-full border border-line-strong px-2.5 py-0.5 text-sm font-semibold" data-testid="estado-execucao">
+        <h2 className="flex items-center gap-2.5 text-xl font-light text-brand">
+          <span className="flex size-10 items-center justify-center rounded-2xl bg-brand-gradient text-white shadow-soft">
+            <AudioWaveform aria-hidden className="size-5" />
+          </span>
+          Nova <strong className="font-extrabold">sessão</strong>
+        </h2>
+        <span
+          className={`rounded-full px-3 py-1 text-[13px] font-semibold ${status === "em_andamento" ? "bg-peach text-accent-strong" : status === "falha" ? "bg-danger-bg text-danger" : "bg-mint text-brand-strong"}`}
+          data-testid="estado-execucao"
+        >
           Estado: {STATUS_LABEL[status]}
         </span>
       </div>
-      <SimulationNotice compact className="mt-3" />
-      <p className="mt-3 text-[15px]">
-        Simulação temporizada: o programa aguarda {Math.round(total / 1000)} segundos e então sorteia pontos fictícios. Nada é medido e a imagem não é analisada.
+      <p className="mt-3 text-[15px] text-muted">
+        Sessão temporizada de {Math.round(total / 1000)} segundos. Ao final, o programa gera os pontos de cada item do catálogo; nada é medido no corpo e a imagem não é analisada.
       </p>
+      <SimulationNotice compact className="mt-3" />
 
       {!active ? (
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <div>
             <label htmlFor="run-catalogo" className="mb-1 block text-sm font-semibold">
-              Catálogo desta simulação
+              Catálogo desta sessão
             </label>
             <select id="run-catalogo" className={inputClass} value={catalogo} onChange={(e) => setCatalogo(e.target.value as CatalogKey)}>
               <option value="f">Feminino</option>
@@ -169,30 +177,56 @@ export function RunPanel({ profile }: { profile: Profile }) {
         </div>
       ) : null}
 
-      <p className="mt-3 font-semibold" data-testid="contagem-prevista">
+      <p className="mt-4 text-[14px] font-semibold text-brand-strong" data-testid="contagem-prevista">
         Serão gerados {counts.sistemas} sistemas e {counts.itens} itens (catálogo {CATALOG_LABEL[active ? active.config.catalogo : catalogo]}) em uma única execução.
       </p>
 
       {active && active.estado === "em_andamento" ? (
-        <div className="mt-4 space-y-3">
+        <div className="mt-5 flex flex-col items-center gap-5 rounded-[22px] bg-gradient-to-br from-mint via-white to-peach p-5 sm:flex-row">
           <div
             role="progressbar"
-            aria-label="Progresso da simulação temporizada"
+            aria-label="Progresso da sessão temporizada"
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={progress}
             aria-valuetext={`${seconds} segundos restantes`}
-            className="h-3 overflow-hidden rounded-full bg-mint"
+            className="relative size-36 shrink-0"
           >
-            <div className="h-full rounded-full bg-brand transition-[width] duration-300" style={{ width: `${progress}%` }} />
+            <svg viewBox="0 0 120 120" className="size-full -rotate-90" aria-hidden>
+              <defs>
+                <linearGradient id="anel-progresso" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#4e3a87" />
+                  <stop offset="60%" stopColor="#8a2f63" />
+                  <stop offset="100%" stopColor="#e0662f" />
+                </linearGradient>
+              </defs>
+              <circle cx="60" cy="60" r="52" fill="none" stroke="#e8e1f4" strokeWidth="10" />
+              <circle
+                cx="60"
+                cy="60"
+                r="52"
+                fill="none"
+                stroke="url(#anel-progresso)"
+                strokeWidth="10"
+                strokeLinecap="round"
+                strokeDasharray={2 * Math.PI * 52}
+                strokeDashoffset={2 * Math.PI * 52 * (1 - progress / 100)}
+                className="transition-[stroke-dashoffset] duration-300"
+              />
+            </svg>
+            <span className="absolute inset-0 flex flex-col items-center justify-center">
+              <span className="font-display text-3xl font-black text-brand">{progress}%</span>
+              <span className="text-[12px] font-semibold uppercase tracking-wider text-muted">progresso</span>
+            </span>
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="flex items-center gap-2 font-semibold" aria-live="off" data-testid="segundos-restantes">
-              <Loader2 aria-hidden className="size-4 animate-spin motion-reduce:animate-none" />
+          <div className="flex flex-1 flex-col items-center gap-3 sm:items-start">
+            <p className="flex items-center gap-2 text-lg font-semibold text-brand-strong" aria-live="off" data-testid="segundos-restantes">
+              <Loader2 aria-hidden className="size-5 animate-spin text-accent motion-reduce:animate-none" />
               {seconds > 0 ? `${seconds} s restantes` : "Gravando sessão…"}
             </p>
+            <p className="text-center text-sm text-muted sm:text-left">Você pode navegar por outras telas; a sessão continua contando e é gravada uma única vez ao final.</p>
             <Button variant="secondary" onClick={cancel}>
-              <XCircle aria-hidden className="size-4" /> Cancelar simulação
+              <XCircle aria-hidden className="size-4" /> Cancelar sessão
             </Button>
           </div>
           <p className="sr-only" aria-live="polite">
@@ -203,30 +237,30 @@ export function RunPanel({ profile }: { profile: Profile }) {
 
       {!active ? (
         <div className="mt-4">
-          <Button onClick={start} disabled={starting || latest.status !== "ok"} data-testid="iniciar-simulacao">
-            {starting ? <Loader2 aria-hidden className="size-5 animate-spin" /> : <Play aria-hidden className="size-5" />}
-            Iniciar simulação temporizada ({Math.round(simulation.duracaoMs / 1000)} s)
+          <Button variant="accent" className="min-h-12 px-6 text-base" onClick={start} disabled={starting || latest.status !== "ok"} data-testid="iniciar-simulacao">
+            {starting ? <Loader2 aria-hidden className="size-5 animate-spin" /> : <Play aria-hidden className="size-5 fill-current" />}
+            Iniciar sessão ({Math.round(simulation.duracaoMs / 1000)} s)
           </Button>
         </div>
       ) : null}
 
       {!active && run?.estado === "concluida" && run.sessaoId ? (
-        <div className="mt-4 flex flex-wrap items-center gap-3 rounded-lg border border-mint-strong bg-mint p-3" role="status">
+        <div className="mt-4 flex flex-wrap items-center gap-3 rounded-2xl bg-mint p-3 pl-4" role="status">
           <CheckCircle2 aria-hidden className="size-5 text-brand" />
-          <span className="font-semibold">Última simulação concluída.</span>
+          <span className="font-semibold text-brand-strong">Última sessão concluída.</span>
           <ButtonLink href={`/sessoes/${run.sessaoId}`} size="sm" variant="primary">
             Ver resultado
           </ButtonLink>
         </div>
       ) : null}
       {!active && run?.estado === "cancelada" ? (
-        <p className="mt-4 rounded-lg border border-line p-3 text-sm text-muted" role="status">
-          A última simulação foi cancelada. Nenhum resultado foi criado.
+        <p className="mt-4 rounded-2xl bg-canvas p-3 pl-4 text-sm text-muted" role="status">
+          A última sessão foi cancelada. Nenhum resultado foi criado.
         </p>
       ) : null}
 
       {error || active?.estado === "falha" ? (
-        <div role="alert" className="mt-4 rounded-lg border border-danger/40 bg-danger-bg p-4">
+        <div role="alert" className="mt-4 rounded-2xl border border-danger/30 bg-danger-bg p-4">
           <p className="flex items-center gap-2 font-semibold text-danger">
             <AlertTriangle aria-hidden className="size-5" /> Não foi possível gravar a sessão
           </p>

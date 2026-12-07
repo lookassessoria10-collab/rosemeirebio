@@ -33,10 +33,10 @@ export const DESIGN_DISTRIBUTION: ReadonlyArray<{ classe: ClassKey; p: number; d
 ];
 
 export const SCENARIOS: Record<ScenarioKey, { label: string; descricao: string }> = {
-  padrao: { label: "Padrão", descricao: "Distribuição de design: 55% dentro, 35% leve, 8% moderado, 2% acentuado." },
-  dentro: { label: "Tudo dentro", descricao: "Cenário de teste com todos os itens dentro da faixa ilustrativa." },
-  extremos: { label: "Extremos", descricao: "Cenário de teste com todos os itens a 21–40 pontos da faixa." },
-  misto: { label: "Misto", descricao: "Cenário de teste que alterna as quatro classes de forma determinística." },
+  padrao: { label: "Padrão", descricao: "Distribuição padrão: 55% dentro, 35% leve, 8% moderado, 2% acentuado." },
+  dentro: { label: "Tudo dentro", descricao: "Todos os itens dentro da faixa de referência." },
+  extremos: { label: "Extremos", descricao: "Todos os itens a 21–40 pontos da faixa." },
+  misto: { label: "Misto", descricao: "Alterna as quatro classes de forma determinística." },
 };
 
 function pickClass(r: number): (typeof DESIGN_DISTRIBUTION)[number] {

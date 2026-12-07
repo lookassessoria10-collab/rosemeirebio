@@ -38,7 +38,7 @@ export function Legend() {
     ["acentuada", "Desvio acentuado (21+)"],
   ];
   return (
-    <div className="rounded-lg border border-line bg-canvas p-3 text-sm">
+    <div className="rounded-2xl bg-canvas p-4 text-sm ring-1 ring-line/70">
       <ul className="flex flex-wrap gap-x-4 gap-y-1">
         {items.map(([k, l]) => (
           <li key={k} className="flex items-center gap-1.5">
@@ -46,11 +46,11 @@ export function Legend() {
           </li>
         ))}
         <li className="flex items-center gap-1.5">
-          <span className="inline-block h-4 w-[3px] rounded bg-black" aria-hidden /> Marcador: pontos simulados
+          <span className="inline-block h-4 w-[3px] rounded bg-black" aria-hidden /> Marcador: pontos da sessão
         </li>
       </ul>
       <p className="mt-1 text-[13px] text-muted">
-        Esquerda: abaixo da faixa · Direita: acima da faixa. Escala de 0 a 100 pontos simulados. A faixa ilustrativa (40–60) e as classes são parâmetros arbitrários de interface, não referências médicas.
+        Esquerda: abaixo da faixa · Direita: acima da faixa. Escala de 0 a 100 pontos gerados pelo programa. A faixa de referência (40–60) e as classes são parâmetros do programa, não referências médicas.
       </p>
     </div>
   );
@@ -58,7 +58,7 @@ export function Legend() {
 
 function Stat({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
-    <div className="rounded-lg border border-line bg-surface p-3">
+    <div className="rounded-2xl bg-surface p-4 shadow-soft ring-1 ring-line/80">
       <p className="text-[13px] font-semibold text-muted">{label}</p>
       <p className="font-display text-2xl font-bold">{value}</p>
       {sub ? <p className="text-[13px] text-muted">{sub}</p> : null}
@@ -70,7 +70,7 @@ export function SummaryView({ sum, onOpenSystem }: { sum: SessionSummary; onOpen
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        <Stat label="Itens simulados" value={String(sum.total)} sub={`${sum.totalSistemas} sistemas`} />
+        <Stat label="Itens avaliados" value={String(sum.total)} sub={`${sum.totalSistemas} sistemas`} />
         <Stat label="Dentro da faixa" value={`${sum.pctDentro}%`} sub={`${sum.dentro} itens`} />
         <Stat label="Fora da faixa" value={`${sum.pctFora}%`} sub={`${sum.fora} itens`} />
         <Stat label="Abaixo · Acima" value={`${sum.abaixo} · ${sum.acima}`} sub="itens fora da faixa" />
@@ -79,7 +79,7 @@ export function SummaryView({ sum, onOpenSystem }: { sum: SessionSummary; onOpen
         <h3 className="mb-2 font-bold">Contagem por classe</h3>
         <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {(["dentro", "leve", "moderada", "acentuada"] as const).map((k) => (
-            <li key={k} className="flex items-center gap-2 rounded-lg border border-line p-2">
+            <li key={k} className="flex items-center gap-2 rounded-xl bg-canvas p-2.5">
               <span className={`inline-block h-3 w-5 rounded-sm border border-[#333] ${ZONE_BG[k]}`} aria-hidden />
               <span className="text-sm">{CLASS_LABEL[k]}</span>
               <strong className="ml-auto">{sum.porClasse[k]}</strong>
@@ -190,7 +190,7 @@ function Segmented<T extends string>({ label, value, options, onChange }: { labe
           role="radio"
           aria-checked={value === k}
           onClick={() => onChange(k)}
-          className={`min-h-11 rounded-lg border px-2.5 text-sm font-semibold sm:min-h-8 ${value === k ? "border-brand bg-mint text-brand-strong" : "border-line hover:bg-canvas"}`}
+          className={`min-h-11 rounded-full px-3 text-sm font-semibold transition-all sm:min-h-8 ${value === k ? "bg-brand text-white" : "bg-surface ring-1 ring-line hover:bg-mint"}`}
         >
           {l}
         </button>
@@ -229,7 +229,7 @@ export function SystemsView({ sistemas, selectedId, onSelect }: { sistemas: Resu
             </option>
           ))}
         </select>
-        <nav aria-label="Sistemas da sessão" className="hidden max-h-[70vh] overflow-y-auto rounded-lg border border-line bg-surface lg:block">
+        <nav aria-label="Sistemas da sessão" className="hidden max-h-[70vh] overflow-y-auto rounded-[22px] bg-surface p-1.5 shadow-soft ring-1 ring-line/80 lg:block">
           <ul>
             {visible.map((s) => {
               const fora = s.itens.filter((i) => i.direcao !== "dentro").length;
@@ -288,14 +288,14 @@ export function SystemsView({ sistemas, selectedId, onSelect }: { sistemas: Resu
         <p className="text-sm text-muted" aria-live="polite">
           {items.length} de {sel.itens.length} itens exibidos.
         </p>
-        <div className="hidden overflow-hidden rounded-lg border border-line bg-surface md:block">
+        <div className="hidden overflow-hidden rounded-[22px] bg-surface shadow-soft ring-1 ring-line/80 md:block">
           <table className="w-full text-left text-sm">
             <caption className="sr-only">Itens do sistema {sel.nome}</caption>
             <thead className="bg-mint text-brand-strong">
               <tr>
                 <th scope="col" className="px-3 py-2">Item</th>
                 <th scope="col" className="px-2 py-2 text-right">Pontos</th>
-                <th scope="col" className="px-2 py-2 text-center">Intervalo ilustrativo</th>
+                <th scope="col" className="px-2 py-2 text-center">Faixa de referência</th>
                 <th scope="col" className="px-2 py-2">Direção</th>
                 <th scope="col" className="px-2 py-2 text-right">Distância</th>
                 <th scope="col" className="px-2 py-2">Classificação</th>
@@ -319,7 +319,7 @@ export function SystemsView({ sistemas, selectedId, onSelect }: { sistemas: Resu
         </div>
         <ul className="space-y-2 md:hidden">
           {items.map((it) => (
-            <li key={it.id} className="rounded-lg border border-line bg-surface p-3">
+            <li key={it.id} className="rounded-2xl bg-surface p-3 shadow-soft ring-1 ring-line/80">
               <p className="font-semibold">{it.nome}</p>
               <p className="mt-0.5 text-sm">
                 <strong>{it.valor} pts</strong> · faixa {it.min}–{it.max} · {DIRECTION_LABEL[it.direcao]} · distância {it.distancia}
@@ -329,7 +329,7 @@ export function SystemsView({ sistemas, selectedId, onSelect }: { sistemas: Resu
             </li>
           ))}
         </ul>
-        {!items.length ? <p className="rounded-lg border border-dashed border-line-strong p-4 text-center text-muted">Nenhum item corresponde aos filtros de direção e intensidade.</p> : null}
+        {!items.length ? <p className="rounded-2xl border border-dashed border-line-strong p-4 text-center text-muted">Nenhum item corresponde aos filtros de direção e intensidade.</p> : null}
       </section>
     </div>
   );

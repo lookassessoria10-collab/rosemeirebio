@@ -31,10 +31,10 @@ export function buildComparePdf(
   const w = new PdfWriter(JsPDFClass, fonts, {
     title: `Comparativo ${o.a.codigo} × ${o.b.codigo}`,
     brand: o.brand,
-    subject: "Comparativo demonstrativo entre sessões simuladas",
+    subject: "Comparativo entre sessões",
   });
   const { a, b, comparison: c } = o;
-  w.heading("Comparativo entre sessões simuladas", 1, 30);
+  w.heading("Comparativo entre sessões", 1, 30);
   w.disclaimerBox();
   w.paragraph(
     "A diferença B − A é apenas aritmética entre pontos sorteados pelo programa. Ela não indica melhora, piora nem evolução de qualquer condição.",
@@ -42,9 +42,9 @@ export function buildComparePdf(
   );
   w.heading("Sessões", 2, 20);
   w.fields([
-    ["Perfil fictício (A)", `${a.perfil.nome} · ${a.perfil.idade} anos`],
+    ["Paciente (A)", `${a.perfil.nome} · ${a.perfil.idade} anos`],
     ["Sessão A", `${a.codigo} · ${formatDateTimeSec(a.data)} · ${CATALOG_LABEL[a.catalogo]} · ${a.totalItens} itens`],
-    ["Perfil fictício (B)", `${b.perfil.nome} · ${b.perfil.idade} anos`],
+    ["Paciente (B)", `${b.perfil.nome} · ${b.perfil.idade} anos`],
     ["Sessão B", `${b.codigo} · ${formatDateTimeSec(b.data)} · ${CATALOG_LABEL[b.catalogo]} · ${b.totalItens} itens`],
   ]);
   w.fields([

@@ -1,4 +1,5 @@
 import type { jsPDF as JsPDF } from "jspdf";
+import { brand as BRAND } from "@/config/brand";
 import { summarizeSession } from "@/domain/aggregate";
 import { CATALOG_LABEL } from "@/domain/catalog";
 import { CLASS_LABEL, DIRECTION_LABEL } from "@/domain/classify";
@@ -49,7 +50,7 @@ function legend(w: PdfWriter) {
   }
   w.y += 6;
   w.paragraph(
-    "Barra simétrica: à esquerda valores abaixo, à direita valores acima da faixa ilustrativa. O marcador preto indica os pontos simulados. Classes e cores são convenções de interface, sem significado clínico.",
+    "Barra simétrica: à esquerda valores abaixo, à direita valores acima da faixa de referência. O marcador preto indica os pontos gerados pelo programa na sessão. Classes e cores são convenções do sistema, sem significado clínico.",
     { size: 7.8, color: C.muted },
   );
 }
@@ -61,16 +62,16 @@ function itemRows(items: ResultItem[]) {
 export function buildSessionPdf(JsPDFClass: Ctor, fonts: PdfFonts, session: Session, o: SessionReportOptions): JsPDF {
   const titleKind = o.kind === "resumo" ? "Resumo" : "Relatório completo";
   const w = new PdfWriter(JsPDFClass, fonts, {
-    title: `${titleKind} da sessão simulada ${session.codigo}`,
+    title: `${titleKind} da sessão ${session.codigo}`,
     brand: o.brand,
-    subject: "Relatório demonstrativo de sessão simulada",
+    subject: "Relatório de sessão",
   });
   const d = w.doc;
   const sum = summarizeSession(session.sistemas);
   const p = session.perfil;
 
   // ——— Identificação ———
-  w.heading(`${titleKind} da sessão simulada`, 1, 30);
+  w.heading(`${titleKind} da sessão`, 1, 30);
   w.disclaimerBox();
 
   const avatarSize = 24;
@@ -88,9 +89,9 @@ export function buildSessionPdf(JsPDFClass: Ctor, fonts: PdfFonts, session: Sess
       d.text(o.avatar.initials, w.right - avatarSize / 2, startY + avatarSize / 2 + 1.6, { align: "center" });
     }
   }
-  w.heading("Identificação fictícia", 2, 20);
+  w.heading("Identificação do paciente", 2, 20);
   w.fields([
-    ["Perfil fictício", p.nome],
+    ["Paciente", p.nome],
     ["Idade", `${p.idade} ${p.idade === 1 ? "ano" : "anos"}`],
     ["Catálogo da sessão", CATALOG_LABEL[session.catalogo]],
     ["Grupo", p.grupoNome],
@@ -99,15 +100,15 @@ export function buildSessionPdf(JsPDFClass: Ctor, fonts: PdfFonts, session: Sess
     ["Conclusão", formatDateTimeSec(session.data)],
     ["Cenário", SCENARIOS[session.cenario].label],
     ["Catálogo e motor", `catálogo ${session.catalogVersion} · motor ${session.engineId} ${session.engineVersion}`],
-    ["Códigos demonstrativos", `${p.codigoA} · ${p.codigoB}`],
+    ["Códigos do cadastro", `${p.codigoA} · ${p.codigoB}`],
   ]);
   if (o.avatar) w.y = Math.max(w.y, startY + avatarSize + 3);
 
   const r = o.responsavel ?? {};
-  if ([r.nome, r.espaco, r.contato, r.endereco].some((v) => v && v.trim())) {
-    w.heading("Responsável pela demonstração", 2, 12);
+  {
+    w.heading("Profissional responsável", 2, 12);
     w.fields([
-      ["Responsável", r.nome],
+      ["Responsável", r.nome?.trim() || `${BRAND.profissional.nome} · ${BRAND.profissional.registro}`],
       ["Espaço", r.espaco],
       ["Contato", r.contato],
       ["Endereço", r.endereco],
@@ -215,7 +216,7 @@ export function buildSessionPdf(JsPDFClass: Ctor, fonts: PdfFonts, session: Sess
         columns: [
           { title: "Item", width: 3.0, cell: (it: ResultItem) => it.nome },
           { title: "Pontos", width: 0.85, align: "right", cell: (it) => String(it.valor) },
-          { title: "Intervalo ilustrativo", width: 1.25, align: "center", cell: (it) => `${it.min}–${it.max}` },
+          { title: "Faixa de referência", width: 1.25, align: "center", cell: (it) => `${it.min}–${it.max}` },
           { title: "Direção", width: 0.9, cell: (it) => DIRECTION_LABEL[it.direcao] },
           { title: "Distância", width: 1.15, align: "right", cell: (it) => String(it.distancia) },
           { title: "Classe", width: 1.45, cell: (it) => CLASS_LABEL[it.classe] },

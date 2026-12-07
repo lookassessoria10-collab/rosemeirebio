@@ -4,13 +4,13 @@ import { zones } from "@/domain/zones";
 
 /**
  * Cores das zonas escolhidas com luminâncias distintas para leitura em escala de cinza:
- * centro verde claro, leve azul médio, moderado amarelo-escuro, acentuado vermelho escuro.
+ * centro lilás claro, leve azul médio, moderado laranja-escuro, acentuado vinho-escuro.
  */
 export const ZONE_COLORS: Record<"dentro" | "leve" | "moderada" | "acentuada", RGB> = {
-  dentro: [167, 222, 189],
-  leve: [120, 166, 230],
-  moderada: [214, 160, 20],
-  acentuada: [150, 30, 30],
+  dentro: [185, 169, 224],
+  leve: [122, 167, 230],
+  moderada: [214, 110, 20],
+  acentuada: [150, 30, 60],
 };
 
 export interface BarItem {

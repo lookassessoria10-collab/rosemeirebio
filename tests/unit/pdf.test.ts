@@ -48,7 +48,8 @@ beforeAll(async () => {
 
 function checkEveryPage(pages: string[]) {
   pages.forEach((t, i) => {
-    expect(t, `página ${i + 1}`).toContain("SIMULAÇÃO — VALORES FICTÍCIOS GERADOS PELO PROGRAMA");
+    expect(t, `página ${i + 1}`).toContain("Valores gerados pelo programa · sem medição do corpo");
+    expect(t, `página ${i + 1}`).toContain("Dra. Rose Meire Sousa");
     expect(flat(t), `página ${i + 1}`).toContain(flat("sem medição do corpo e sem finalidade diagnóstica ou terapêutica"));
     expect(t, `página ${i + 1}`).toContain(`Página ${i + 1} de ${pages.length}`);
   });
@@ -67,7 +68,7 @@ describe("PDF de sessão", () => {
     checkEveryPage(pages);
     const all = pages.join("\n");
     expect(all).toContain("Ágata Conceição");
-    expect(flat(all)).toContain(flat("Dos 252 itens simulados em 35 sistemas"));
+    expect(flat(all)).toContain(flat("Dos 252 itens avaliados em 35 sistemas"));
     expect(all).toContain("Responsável Fictício");
     // Campos omitidos não geram linhas vazias.
     expect(all).not.toMatch(/Contato\s*\n/);
@@ -101,7 +102,7 @@ describe("PDF de sessão", () => {
     const all = pages.join("\n");
     expect(all).toContain("Linha de comentário 1 com");
     expect(all).toContain("Linha de comentário 220 com");
-    expect(flat(all)).toContain(flat("Dos 244 itens simulados"));
+    expect(flat(all)).toContain(flat("Dos 244 itens avaliados"));
   });
 });
 

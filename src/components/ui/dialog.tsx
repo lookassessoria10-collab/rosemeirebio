@@ -27,7 +27,7 @@ export function Modal({
       <D.Portal>
         <D.Overlay className="fixed inset-0 z-40 bg-[#0b1a15]/45" />
         <D.Content
-          className={`fixed left-1/2 top-1/2 z-50 max-h-[92vh] w-[calc(100vw-24px)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-lg border border-line bg-surface p-5 shadow-xl sm:p-6 ${
+          className={`fixed left-1/2 top-1/2 z-50 max-h-[92vh] w-[calc(100vw-24px)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[26px] bg-surface p-5 shadow-2xl ring-1 ring-line sm:p-7 ${
             wide ? "max-w-[960px]" : "max-w-[512px]"
           }`}
         >
@@ -83,7 +83,7 @@ export function Confirm({
       <AD.Trigger asChild>{trigger}</AD.Trigger>
       <AD.Portal>
         <AD.Overlay className="fixed inset-0 z-40 bg-[#0b1a15]/45" />
-        <AD.Content className="fixed left-1/2 top-1/2 z-50 w-[calc(100vw-24px)] max-w-[512px] -translate-x-1/2 -translate-y-1/2 rounded-lg border border-line bg-surface p-6 shadow-xl">
+        <AD.Content className="fixed left-1/2 top-1/2 z-50 w-[calc(100vw-24px)] max-w-[512px] -translate-x-1/2 -translate-y-1/2 rounded-[26px] bg-surface p-6 shadow-2xl ring-1 ring-line">
           <AD.Title className="text-xl font-bold">{title}</AD.Title>
           <AD.Description asChild>
             <div className="mt-2 text-[15px] text-ink">{description}</div>

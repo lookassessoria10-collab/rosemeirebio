@@ -1,39 +1,71 @@
 "use client";
 
 import { ChevronDown, ChevronUp } from "lucide-react";
+import { brand } from "@/config/brand";
+import { BrandMark } from "./brand-mark";
 
-/** Banner baixo com composição abstrata original (formas geométricas, sem alusão a escaneamento). */
+/** Banner da marca: gradiente roxo → vinho → laranja, facetas geométricas e a profissional responsável. */
 export function HeroBanner({ collapsed, onToggle, title, subtitle }: { collapsed: boolean; onToggle: () => void; title: string; subtitle: string }) {
+  const p = brand.profissional;
   return (
-    <section aria-label="Apresentação" className="relative overflow-hidden rounded-lg border border-mint-strong bg-gradient-to-r from-[#0f5e4a] to-[#1d7a60] text-white">
+    <section aria-label="Apresentação" className="bg-brand-gradient relative overflow-hidden rounded-[26px] text-white shadow-lift">
       {!collapsed ? (
-        <svg className="pointer-events-none absolute inset-y-0 right-0 h-full w-[62%] max-w-[560px]" viewBox="0 0 560 140" preserveAspectRatio="xMaxYMid slice" aria-hidden>
-          <g opacity="0.9">
-            <rect x="300" y="18" width="92" height="92" rx="14" fill="#c3e7d5" opacity="0.18" transform="rotate(12 346 64)" />
-            <rect x="420" y="-20" width="120" height="120" rx="18" fill="#ffd58a" opacity="0.22" transform="rotate(-8 480 40)" />
-            <path d="M210 130 C260 70 320 150 380 96 S500 60 560 110" fill="none" stroke="#c3e7d5" strokeWidth="3" opacity="0.6" />
-            <path d="M240 140 C290 92 340 160 400 116 S510 88 560 128" fill="none" stroke="#ffd58a" strokeWidth="2" opacity="0.5" />
-            {Array.from({ length: 6 }).map((_, i) => (
-              <circle key={i} cx={260 + i * 48} cy={30 + (i % 2) * 14} r={4 + (i % 3)} fill="#e3f4ec" opacity={0.35 + (i % 3) * 0.15} />
-            ))}
-            <rect x="470" y="78" width="70" height="46" rx="10" fill="none" stroke="#e3f4ec" strokeWidth="2" opacity="0.45" />
+        <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 800 220" preserveAspectRatio="xMidYMid slice" aria-hidden>
+          <g opacity="0.16" fill="#fff">
+            <polygon points="520,-20 640,40 560,130" />
+            <polygon points="640,40 760,-10 720,120" opacity="0.6" />
+            <polygon points="560,130 720,120 650,240" opacity="0.8" />
+            <polygon points="430,220 560,130 520,260" opacity="0.5" />
           </g>
+          <circle cx="760" cy="200" r="120" fill="none" stroke="#fff" strokeOpacity="0.12" strokeWidth="1.5" />
+          <circle cx="760" cy="200" r="160" fill="none" stroke="#fff" strokeOpacity="0.08" strokeWidth="1.5" />
+          <path d="M0 190 C120 150 220 210 340 175 S560 140 800 180" fill="none" stroke="#f7b552" strokeOpacity="0.45" strokeWidth="2" />
         </svg>
       ) : null}
-      <div className={`relative flex items-start justify-between gap-4 ${collapsed ? "px-4 py-2.5" : "px-5 py-5 sm:px-6"}`}>
-        <div className="max-w-[560px]">
-          <p className={`font-display font-bold ${collapsed ? "text-[15px]" : "text-xl"}`}>{title}</p>
-          {!collapsed ? <p className="mt-1 text-[15px] text-white/90">{subtitle}</p> : null}
+      <div className={`relative flex justify-between gap-4 ${collapsed ? "items-center px-5 py-3" : "flex-col-reverse items-start px-6 py-6 sm:flex-row sm:items-center sm:px-8 sm:py-7"}`}>
+        <div className="flex min-w-0 max-w-[620px] flex-1 items-start gap-4">
+          {!collapsed ? (
+            <span className="hidden rounded-2xl bg-white/95 p-2 shadow-soft sm:block">
+              <BrandMark className="size-10" />
+            </span>
+          ) : null}
+          <div className="min-w-0">
+            <p className={`font-display ${collapsed ? "text-[15px] font-bold" : "text-[26px] font-light leading-tight sm:text-[30px]"}`}>
+              {collapsed ? title : (
+                <>
+                  Cuidar de você <strong className="font-black">vai além</strong>
+                </>
+              )}
+            </p>
+            {!collapsed ? (
+              <>
+                <p className="mt-1 text-[13px] font-semibold uppercase tracking-[0.16em] text-white/80">{title}</p>
+                <p className="mt-2 text-[15px] text-white/90">{subtitle}</p>
+              </>
+            ) : null}
+          </div>
         </div>
-        <button
-          type="button"
-          onClick={onToggle}
-          aria-expanded={!collapsed}
-          className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-lg bg-white/12 px-3 text-sm font-semibold hover:bg-white/20"
-        >
-          {collapsed ? <ChevronDown aria-hidden className="size-4" /> : <ChevronUp aria-hidden className="size-4" />}
-          {collapsed ? "Expandir" : "Recolher"}
-        </button>
+        <div className="flex shrink-0 items-center gap-4 self-end sm:self-auto">
+          {!collapsed ? (
+            <div className="hidden items-center gap-3 rounded-full bg-white/95 py-1.5 pl-1.5 pr-4 text-ink shadow-soft xl:flex">
+              {/* eslint-disable-next-line @next/next/no-img-element -- imagem local estática */}
+              <img src={p.foto} alt={`Foto de ${p.nome}`} width={44} height={44} className="size-11 rounded-full object-cover object-top" />
+              <span className="leading-tight">
+                <span className="block text-[13px] font-extrabold text-wine">{p.nome}</span>
+                <span className="block text-[11.5px] text-muted">{p.registro}</span>
+              </span>
+            </div>
+          ) : null}
+          <button
+            type="button"
+            onClick={onToggle}
+            aria-expanded={!collapsed}
+            className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full bg-white/15 px-3.5 text-sm font-semibold backdrop-blur hover:bg-white/25"
+          >
+            {collapsed ? <ChevronDown aria-hidden className="size-4" /> : <ChevronUp aria-hidden className="size-4" />}
+            {collapsed ? "Expandir" : "Recolher"}
+          </button>
+        </div>
       </div>
     </section>
   );

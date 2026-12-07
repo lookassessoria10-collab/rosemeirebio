@@ -41,8 +41,8 @@ export function ProfileDialogProvider({ children }: { children: ReactNode }) {
       <Modal
         open={state.open}
         onOpenChange={(o) => setState((s) => ({ ...s, open: o }))}
-        title={state.editing ? "Editar perfil fictício" : "Novo perfil fictício"}
-        description="Use apenas dados fictícios. Os dados ficam somente neste navegador."
+        title={state.editing ? "Editar paciente" : "Novo paciente"}
+        description="Os dados ficam somente neste navegador, sem envio para servidores."
       >
         <ProfileForm
           key={state.key}
@@ -104,7 +104,7 @@ function ProfileForm({ editing, defaultGroup, onDone, onCancel }: { editing: Pro
     e.preventDefault();
     if (processing || saving) return;
     if (mode === "foto" && !temImagem) {
-      setErrors({ foto: "Envie uma foto ou escolha um avatar sintético." });
+      setErrors({ foto: "Envie uma foto ou escolha um avatar." });
       return;
     }
     const parsed = parseProfileInput({
@@ -134,7 +134,7 @@ function ProfileForm({ editing, defaultGroup, onDone, onCancel }: { editing: Pro
       const repo = getRepository();
       const write = { nome: data.nome, idade: data.idade, catalogo: data.catalogo, grupoId: data.grupoId, avatar: data.avatar ?? avatar };
       const p = editing ? await repo.updateProfile(editing.id, write, image) : await repo.createProfile(write, image);
-      toast(editing ? "Perfil atualizado." : "Perfil fictício criado.");
+      toast(editing ? "Paciente atualizado." : "Paciente cadastrado.");
       onDone(p);
     } catch (err) {
       setErrors({ geral: errorMessage(err) });
@@ -147,7 +147,7 @@ function ProfileForm({ editing, defaultGroup, onDone, onCancel }: { editing: Pro
 
   return (
     <form onSubmit={submit} noValidate className="space-y-4">
-      <Field id="perfil-nome" label="Nome fictício" required error={errors.nome} hint={`${nome.trim().length}/${NAME_MAX} caracteres`}>
+      <Field id="perfil-nome" label="Nome do paciente" required error={errors.nome} hint={`${nome.trim().length}/${NAME_MAX} caracteres`}>
         <input
           id="perfil-nome"
           className={inputClass}
@@ -187,10 +187,10 @@ function ProfileForm({ editing, defaultGroup, onDone, onCancel }: { editing: Pro
         <legend className="mb-1 text-sm font-semibold">
           Catálogo <span className="text-danger">*</span>
         </legend>
-        <p className="mb-2 text-sm text-muted">Define apenas a nomenclatura de interface usada nas simulações.</p>
+        <p className="mb-2 text-sm text-muted">Define o catálogo de itens usado nas sessões deste paciente.</p>
         <div className="grid grid-cols-2 gap-2">
           {(["f", "m"] as const).map((k, i) => (
-            <label key={k} className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border px-3 ${catalogo === k ? "border-brand bg-mint" : "border-line-strong"}`}>
+            <label key={k} className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-4 transition-all ${catalogo === k ? "border-brand bg-mint text-brand-strong" : "border-line-strong hover:border-brand/40"}`}>
               <input
                 id={i === 0 ? "perfil-catalogo" : undefined}
                 type="radio"
@@ -218,7 +218,7 @@ function ProfileForm({ editing, defaultGroup, onDone, onCancel }: { editing: Pro
         <div role="radiogroup" aria-label="Tipo de imagem" className="mb-3 grid grid-cols-2 gap-2">
           {(
             [
-              ["avatar", "Avatar sintético"],
+              ["avatar", "Avatar"],
               ["foto", "Foto"],
             ] as const
           ).map(([k, label]) => (
@@ -228,7 +228,7 @@ function ProfileForm({ editing, defaultGroup, onDone, onCancel }: { editing: Pro
               role="radio"
               aria-checked={mode === k}
               onClick={() => setMode(k)}
-              className={`min-h-11 rounded-lg border px-3 text-sm font-semibold ${mode === k ? "border-brand bg-mint" : "border-line-strong"}`}
+              className={`min-h-11 rounded-full border px-4 text-sm font-semibold transition-all ${mode === k ? "border-brand bg-brand text-white" : "border-line-strong hover:border-brand/40"}`}
             >
               {label}
             </button>
@@ -236,8 +236,8 @@ function ProfileForm({ editing, defaultGroup, onDone, onCancel }: { editing: Pro
         </div>
         {mode === "avatar" ? (
           <div>
-            <p className="mb-2 text-sm text-muted">Recomendado: evita o uso de imagens reais.</p>
-            <div role="radiogroup" aria-label="Avatar sintético" className="grid grid-cols-4 gap-2" id="perfil-avatar">
+            <p className="mb-2 text-sm text-muted">Escolha um avatar abstrato, sem foto.</p>
+            <div role="radiogroup" aria-label="Avatar" className="grid grid-cols-4 gap-2" id="perfil-avatar">
               {AVATARS.map((a) => (
                 <button
                   key={a.key}
@@ -246,7 +246,7 @@ function ProfileForm({ editing, defaultGroup, onDone, onCancel }: { editing: Pro
                   aria-checked={avatar === a.key}
                   aria-label={a.label}
                   onClick={() => setAvatar(a.key)}
-                  className={`flex min-h-11 items-center justify-center rounded-lg border-2 p-1 ${avatar === a.key ? "border-brand" : "border-transparent hover:border-line-strong"}`}
+                  className={`flex min-h-11 items-center justify-center rounded-full border-2 p-1 transition-all ${avatar === a.key ? "border-brand shadow-soft" : "border-transparent hover:border-line-strong"}`}
                 >
                   <SyntheticAvatar avatar={a.key} size={52} />
                 </button>
@@ -259,16 +259,16 @@ function ProfileForm({ editing, defaultGroup, onDone, onCancel }: { editing: Pro
             <div className="flex items-center gap-3">
               {previewUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={previewUrl} alt="Prévia da foto processada" className="size-16 rounded-lg object-cover" />
+                <img src={previewUrl} alt="Prévia da foto processada" className="size-16 rounded-full object-cover" />
               ) : hasExistingPhoto && editing ? (
                 <ProfileImage imagemId={editing.imagemId} avatar={editing.avatar} nome={editing.nome} size={64} />
               ) : (
-                <div className="flex size-16 items-center justify-center rounded-lg border border-dashed border-line-strong text-muted">
+                <div className="flex size-16 items-center justify-center rounded-full border border-dashed border-line-strong text-brand">
                   <ImagePlus aria-hidden className="size-6" />
                 </div>
               )}
               <div className="flex flex-wrap gap-2">
-                <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-line-strong px-3 text-sm font-semibold hover:bg-mint focus-within:outline focus-within:outline-3 focus-within:outline-[#1c7c62]">
+                <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-line-strong px-4 text-sm font-semibold text-brand-strong hover:bg-mint focus-within:outline focus-within:outline-3 focus-within:outline-accent">
                   {processing ? <Loader2 aria-hidden className="size-4 animate-spin" /> : <ImagePlus aria-hidden className="size-4" />}
                   {foto || hasExistingPhoto ? "Trocar foto" : "Escolher foto"}
                   <input
@@ -319,7 +319,7 @@ function ProfileForm({ editing, defaultGroup, onDone, onCancel }: { editing: Pro
           Cancelar
         </Button>
         <Button type="submit" disabled={saving || processing}>
-          {saving ? "Salvando…" : editing ? "Salvar alterações" : "Criar perfil"}
+          {saving ? "Salvando…" : editing ? "Salvar alterações" : "Cadastrar paciente"}
         </Button>
       </div>
     </form>

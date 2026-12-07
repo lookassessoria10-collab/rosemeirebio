@@ -1,10 +1,10 @@
 /**
  * Diagramador mínimo sobre jsPDF: A4, fonte Unicode incorporada (DejaVu Sans),
- * cabeçalho e rodapé repetidos com aviso de simulação, paginação "Página X de Y",
+ * cabeçalho com a identidade visual, rodapé com o aviso obrigatório, paginação "Página X de Y",
  * quebra automática sem cortar linhas e sem títulos isolados.
  */
 import type { jsPDF as JsPDF } from "jspdf";
-import { DISCLAIMER, DISCLAIMER_SHORT } from "@/config/brand";
+import { DISCLAIMER, DISCLAIMER_SHORT, brand as BRAND } from "@/config/brand";
 
 export interface PdfFonts {
   regular: string; // base64 TTF
@@ -13,15 +13,20 @@ export interface PdfFonts {
 
 export type RGB = [number, number, number];
 
+/** Paleta da identidade visual: roxo institucional, laranja-avermelhado, vinho e lilás. */
 export const C = {
-  text: [24, 33, 30] as RGB,
-  muted: [92, 104, 99] as RGB,
-  primary: [15, 94, 74] as RGB,
-  mint: [227, 244, 236] as RGB,
-  amber: [146, 64, 14] as RGB,
-  amberBg: [255, 247, 230] as RGB,
-  line: [210, 218, 214] as RGB,
-  zebra: [246, 249, 247] as RGB,
+  text: [34, 27, 51] as RGB,
+  muted: [98, 90, 116] as RGB,
+  primary: [78, 58, 135] as RGB,
+  primaryDeep: [47, 33, 96] as RGB,
+  wine: [107, 31, 69] as RGB,
+  accent: [200, 67, 43] as RGB,
+  orange: [224, 102, 47] as RGB,
+  mint: [241, 237, 248] as RGB,
+  amber: [125, 53, 32] as RGB,
+  amberBg: [253, 243, 238] as RGB,
+  line: [226, 220, 236] as RGB,
+  zebra: [249, 247, 252] as RGB,
   white: [255, 255, 255] as RGB,
 };
 
@@ -62,7 +67,7 @@ export class PdfWriter {
       subject: `${opts.subject}. ${DISCLAIMER}`,
       creator: opts.brand,
       author: opts.brand,
-      keywords: "simulação, demonstração, valores fictícios",
+      keywords: "bioressonância, sessão, relatório, valores gerados pelo programa",
     });
     this.drawHeader();
   }
@@ -71,15 +76,51 @@ export class PdfWriter {
 
   private drawHeader() {
     const d = this.doc;
-    d.setFillColor(...C.mint);
-    d.rect(0, 0, PAGE.w, 22, "F");
-    this.font(8.5, true, C.primary);
-    d.text(this.opts.brand, this.left, 9);
-    this.font(8.5, false, C.muted);
+    // Faixa em degradê roxo → vinho → laranja (aproximado por faixas verticais).
+    const steps = 42;
+    const stops: RGB[] = [C.primaryDeep, C.primary, [125, 44, 98], C.accent];
+    for (let i = 0; i < steps; i++) {
+      const t = i / (steps - 1);
+      const seg = Math.min(stops.length - 2, Math.floor(t * (stops.length - 1)));
+      const lt = t * (stops.length - 1) - seg;
+      const a = stops[seg]!;
+      const b = stops[seg + 1]!;
+      d.setFillColor(...(a.map((v, k) => Math.round(v + (b[k]! - v) * lt)) as RGB));
+      d.rect((PAGE.w / steps) * i, 0, PAGE.w / steps + 0.4, 20, "F");
+    }
+    d.setFillColor(...C.orange);
+    d.rect(0, 20, PAGE.w, 1.1, "F");
+    this.drawMark(this.left + 4, 10, 4.6);
+    this.font(10, true, C.white);
+    d.text(this.opts.brand, this.left + 11, 9);
+    this.font(7.5, false, C.white);
+    d.text(`${BRAND.profissional.nome} · ${BRAND.profissional.registro}`, this.left + 11, 14);
+    this.font(8.5, true, C.white);
     d.text(this.opts.title, this.right, 9, { align: "right" });
-    this.font(8, true, C.amber);
-    d.text(DISCLAIMER_SHORT.toUpperCase(), this.left, 16.5);
+    this.font(7, false, C.white);
+    d.text(DISCLAIMER_SHORT, this.right, 14, { align: "right" });
     this.y = PAGE.top;
+  }
+
+  /** Marca facetada simplificada (estrela de 12 pontas). */
+  private drawMark(cx: number, cy: number, r: number) {
+    const d = this.doc;
+    const palette: RGB[] = [[90, 63, 150], [138, 47, 99], [217, 86, 44], [242, 138, 46], [200, 67, 43], [108, 74, 168]];
+    const n = 12;
+    const step = (Math.PI * 2) / n;
+    const p = (rr: number, a: number): [number, number] => [cx + rr * Math.cos(a), cy + rr * Math.sin(a)];
+    d.setFillColor(255, 255, 255);
+    d.circle(cx, cy, r + 0.9, "F");
+    for (let i = 0; i < n; i++) {
+      const a = i * step - Math.PI / 2;
+      const [tx, ty] = p(r, a);
+      const [lx, ly] = p(r * 0.55, a - step / 2);
+      const [rx, ry] = p(r * 0.55, a + step / 2);
+      d.setFillColor(...palette[i % palette.length]!);
+      d.triangle(tx, ty, lx, ly, rx, ry, "F");
+    }
+    d.setFillColor(243, 154, 58);
+    d.circle(cx, cy, r * 0.5, "F");
   }
 
   newPage() {
@@ -159,18 +200,18 @@ export class PdfWriter {
 
   disclaimerBox(text = DISCLAIMER) {
     const d = this.doc;
-    this.font(9, true, C.amber);
-    const lines = this.wrap(text, this.width - 8);
-    const lh = this.lineHeight(9);
+    this.font(8.8, true, C.primary);
+    const lines = this.wrap(text, this.width - 10);
+    const lh = this.lineHeight(8.8);
     const h = lines.length * lh + 6;
     this.ensure(h + 2);
-    d.setFillColor(...C.amberBg);
-    d.setDrawColor(...C.amber);
-    d.setLineWidth(0.4);
-    d.roundedRect(this.left, this.y, this.width, h, 1.5, 1.5, "FD");
+    d.setFillColor(...C.mint);
+    d.roundedRect(this.left, this.y, this.width, h, 3, 3, "F");
+    d.setFillColor(...C.accent);
+    d.roundedRect(this.left, this.y, 1.6, h, 0.8, 0.8, "F");
     let yy = this.y + 3;
     for (const l of lines) {
-      d.text(l, this.left + 4, yy + lh * 0.75);
+      d.text(l, this.left + 5, yy + lh * 0.75);
       yy += lh;
     }
     this.y += h + 4;
@@ -283,10 +324,10 @@ export class PdfWriter {
       d.setDrawColor(...C.line);
       d.setLineWidth(0.2);
       d.line(this.left, 276, this.right, 276);
-      this.font(7.5, false, C.amber);
+      this.font(7.5, false, C.muted);
       const lines = this.wrap(DISCLAIMER, this.width - 30);
       lines.forEach((l, j) => d.text(l, this.left, 280.5 + j * 3.4));
-      this.font(8, true, C.text);
+      this.font(8, true, C.primary);
       d.text(`Página ${i} de ${n}`, this.right, 280.5, { align: "right" });
     }
     return d;

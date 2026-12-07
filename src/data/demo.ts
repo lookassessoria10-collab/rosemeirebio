@@ -11,14 +11,14 @@ import { groupKey } from "@/domain/text";
 import { newId, randomCode } from "@/domain/rng";
 import type { CatalogKey, Group, Profile, ScenarioKey, Session } from "@/domain/types";
 
-export const DEMO_GROUP_NAME = "Demonstração";
+export const DEMO_GROUP_NAME = "Exemplos";
 export const DEMO_SEED_BASE = 0xde000000;
 
 const PEOPLE: Array<{ nome: string; idade: number; catalogo: CatalogKey; avatar: string; sessoes: ScenarioKey[] }> = [
-  { nome: "Ágata Fictícia Moreira", idade: 34, catalogo: "f", avatar: "a3", sessoes: ["padrao", "misto"] },
-  { nome: "Bruno Exemplo Tavares", idade: 52, catalogo: "m", avatar: "a5", sessoes: ["padrao"] },
-  { nome: "Celina Demonstração Prado", idade: 0, catalogo: "f", avatar: "a1", sessoes: [] },
-  { nome: "Davi Modelo Nogueira", idade: 130, catalogo: "m", avatar: "a7", sessoes: ["extremos", "dentro"] },
+  { nome: "Ágata Moreira", idade: 34, catalogo: "f", avatar: "a3", sessoes: ["padrao", "misto"] },
+  { nome: "Bruno Tavares", idade: 52, catalogo: "m", avatar: "a5", sessoes: ["padrao"] },
+  { nome: "Celina Prado", idade: 0, catalogo: "f", avatar: "a1", sessoes: [] },
+  { nome: "Davi Nogueira", idade: 130, catalogo: "m", avatar: "a7", sessoes: ["extremos", "dentro"] },
 ];
 
 export function buildDemoData(engine: GenerationStrategy) {

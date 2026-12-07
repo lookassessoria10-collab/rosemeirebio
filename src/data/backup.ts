@@ -11,7 +11,7 @@ export const BACKUP_VERSION = 1;
 /** Limite de tamanho aceito para o arquivo de backup. */
 export const BACKUP_MAX_BYTES = 150 * 1024 * 1024;
 export const BACKUP_NOTICE =
-  "Este arquivo contém dados da demonstração (perfis fictícios, imagens, sessões e comentários). Guarde-o com cuidado: quem tiver o arquivo pode restaurá-lo.";
+  "Este arquivo contém dados de pacientes (cadastros, imagens, sessões e comentários). Guarde-o com cuidado: quem tiver o arquivo pode restaurá-lo.";
 
 const iso = z.string().refine((s) => !Number.isNaN(Date.parse(s)), "data inválida");
 const catalogKey = z.enum(["f", "m"]);
@@ -140,7 +140,7 @@ export function analyzeBackup(input: unknown, existing: ExistingIds, maxDbVersio
     const head = (input as { formato?: unknown } | null)?.formato;
     const erros =
       head !== BACKUP_FORMAT
-        ? ["O arquivo não é um backup do Estúdio de Simulações."]
+        ? ["O arquivo não é um backup deste sistema."]
         : parsed.error.issues.slice(0, 8).map((i) => `Campo inválido em ${i.path.join(".") || "raiz"}: ${i.message}`);
     return { ok: false, erros, conflitos: [], contagens: emptyCounts, exportadoEm: null, versao: null };
   }
@@ -184,8 +184,8 @@ export function analyzeBackup(input: unknown, existing: ExistingIds, maxDbVersio
   const sessoes = new Set([...existing.sessoes, ...d.sessoes.map((s) => s.id)]);
 
   for (const p of d.perfis) {
-    if (p.grupoId && !grupos.has(p.grupoId)) erros.push(`Perfil ${p.id} aponta para grupo inexistente.`);
-    if (p.imagemId && !imagens.has(p.imagemId)) erros.push(`Perfil ${p.id} aponta para imagem inexistente.`);
+    if (p.grupoId && !grupos.has(p.grupoId)) erros.push(`Paciente ${p.id} aponta para grupo inexistente.`);
+    if (p.imagemId && !imagens.has(p.imagemId)) erros.push(`Paciente ${p.id} aponta para imagem inexistente.`);
   }
   for (const s of d.sessoes) {
     if (!perfis.has(s.perfilId)) erros.push(`Sessão ${s.codigo} aponta para perfil inexistente.`);
@@ -215,7 +215,7 @@ export function analyzeBackup(input: unknown, existing: ExistingIds, maxDbVersio
     if (existing.grupos.has(g.id)) conflitos.push(`Grupo já existe: ${g.nome}`);
     else if (existing.chavesGrupo.has(g.chave)) conflitos.push(`Já existe um grupo com o nome “${g.nome}”.`);
   }
-  for (const p of d.perfis) if (existing.perfis.has(p.id)) conflitos.push(`Perfil já existe: ${p.nome}`);
+  for (const p of d.perfis) if (existing.perfis.has(p.id)) conflitos.push(`Paciente já existe: ${p.nome}`);
   for (const i of d.imagens) if (existing.imagens.has(i.id)) conflitos.push(`Imagem já existe: ${i.id}`);
   for (const s of d.sessoes) {
     if (existing.sessoes.has(s.id) || existing.runIds.has(s.runId)) conflitos.push(`Sessão já existe: ${s.codigo}`);

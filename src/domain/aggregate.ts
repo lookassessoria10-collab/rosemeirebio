@@ -117,11 +117,11 @@ export function summarizeSession(sistemas: ResultSystem[]): SessionSummary {
     frases.push("Esta sessão não contém itens.");
   } else {
     frases.push(
-      `Dos ${nf(total)} itens simulados em ${nf(sys.length)} ${plural(sys.length, "sistema", "sistemas")}, ` +
-        `${nf(dentro)} (${pct(dentro, total)}%) ficaram dentro da faixa ilustrativa e ${nf(fora)} (${pct(fora, total)}%) fora dela.`,
+      `Dos ${nf(total)} itens avaliados em ${nf(sys.length)} ${plural(sys.length, "sistema", "sistemas")}, ` +
+        `${nf(dentro)} (${pct(dentro, total)}%) ficaram dentro da faixa de referência e ${nf(fora)} (${pct(fora, total)}%) fora dela.`,
     );
     if (fora === 0) {
-      frases.push("Nenhum item ficou fora da faixa ilustrativa.");
+      frases.push("Nenhum item ficou fora da faixa de referência.");
     } else {
       frases.push(
         `Entre os itens fora da faixa, ${nf(abaixo)} ${plural(abaixo, "ficou", "ficaram")} abaixo e ${nf(acima)} acima.`,

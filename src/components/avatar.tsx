@@ -3,16 +3,16 @@
 import { getRepository } from "@/data/client";
 import { useLive, useObjectUrl } from "@/lib/use-live";
 
-/** Avatares sintéticos abstratos (sem rosto), para evitar o uso de fotos reais. */
+/** Avatares abstratos (sem rosto) nas cores da identidade, para quem prefere não usar foto. */
 export const AVATARS: Array<{ key: string; label: string; bg: string; fg: string; accent: string; shape: string }> = [
-  { key: "a1", label: "Anéis verdes", bg: "#e3f4ec", fg: "#0f5e4a", accent: "#7fcfab", shape: "rings" },
-  { key: "a2", label: "Blocos âmbar", bg: "#fff1d6", fg: "#a45a07", accent: "#f0b44c", shape: "blocks" },
-  { key: "a3", label: "Onda azul", bg: "#e5eefc", fg: "#2954a3", accent: "#8cb0ee", shape: "wave" },
-  { key: "a4", label: "Pontos menta", bg: "#e8f6f1", fg: "#14745b", accent: "#9fdcc4", shape: "dots" },
-  { key: "a5", label: "Arco grafite", bg: "#eceff1", fg: "#37474f", accent: "#9aa9b1", shape: "arc" },
-  { key: "a6", label: "Grade lilás", bg: "#f1ecfa", fg: "#5b3d99", accent: "#bba7e6", shape: "grid" },
-  { key: "a7", label: "Diagonais terracota", bg: "#fbebe5", fg: "#9a3d1c", accent: "#e8a58a", shape: "diag" },
-  { key: "a8", label: "Pétalas oliva", bg: "#f0f3e2", fg: "#55611b", accent: "#bfcc7a", shape: "petal" },
+  { key: "a1", label: "Anéis violeta", bg: "#efeaf8", fg: "#4e3a87", accent: "#b7a6e0", shape: "rings" },
+  { key: "a2", label: "Blocos laranja", bg: "#fdeee4", fg: "#c8432b", accent: "#f4a46a", shape: "blocks" },
+  { key: "a3", label: "Onda vinho", bg: "#f6e8ef", fg: "#6b1f45", accent: "#d39ab7", shape: "wave" },
+  { key: "a4", label: "Pontos ameixa", bg: "#f2ecf7", fg: "#5d3f8f", accent: "#c9b3e8", shape: "dots" },
+  { key: "a5", label: "Arco coral", bg: "#fdf0ea", fg: "#a6341f", accent: "#f0a58f", shape: "arc" },
+  { key: "a6", label: "Grade lilás", bg: "#f1ecfa", fg: "#3a2a6a", accent: "#bba7e6", shape: "grid" },
+  { key: "a7", label: "Diagonais âmbar", bg: "#fef3e6", fg: "#b35a12", accent: "#f2b765", shape: "diag" },
+  { key: "a8", label: "Pétalas rosé", bg: "#fbecf1", fg: "#8a2f63", accent: "#e7a9c4", shape: "petal" },
 ];
 
 export function avatarDef(key: string | null | undefined) {
@@ -77,14 +77,14 @@ export function SyntheticAvatar({ avatar, size = 48, className = "" }: { avatar:
     ),
   };
   return (
-    <svg viewBox="0 0 64 64" width={size} height={size} className={`shrink-0 rounded-lg ${className}`} aria-hidden>
+    <svg viewBox="0 0 64 64" width={size} height={size} className={`shrink-0 rounded-full ${className}`} aria-hidden>
       <rect width="64" height="64" fill={a.bg} />
       {shapes[a.shape]}
     </svg>
   );
 }
 
-/** Miniatura do perfil: foto processada (se houver) ou avatar sintético. */
+/** Miniatura do paciente: foto processada (se houver) ou avatar abstrato. */
 export function ProfileImage({
   imagemId,
   avatar,
@@ -103,11 +103,11 @@ export function ProfileImage({
   if (imagemId && url) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
-      <img src={url} alt={`Imagem do perfil fictício ${nome}`} width={size} height={size} className={`shrink-0 rounded-lg object-cover ${className}`} style={{ width: size, height: size }} />
+      <img src={url} alt={`Foto de ${nome}`} width={size} height={size} className={`shrink-0 rounded-full object-cover ring-2 ring-white ${className}`} style={{ width: size, height: size }} />
     );
   }
   if (imagemId && img.status === "loading") {
-    return <div className={`shrink-0 animate-pulse rounded-lg bg-mint ${className}`} style={{ width: size, height: size }} aria-hidden />;
+    return <div className={`shrink-0 animate-pulse rounded-full bg-mint ${className}`} style={{ width: size, height: size }} aria-hidden />;
   }
   return <SyntheticAvatar avatar={avatar} size={size} className={className} />;
 }

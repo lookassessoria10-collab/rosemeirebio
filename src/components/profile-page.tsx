@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Pencil, Trash2 } from "lucide-react";
+import { ArrowLeft, CalendarDays, FolderOpen, History, Pencil, RefreshCw, Trash2, UserRound } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { getRepository } from "@/data/client";
@@ -28,11 +28,11 @@ export function ProfilePage({ id }: { id: string }) {
     return { profile, groups, sessoes };
   }, [id]);
 
-  if (data.status === "loading") return <Loading label="Carregando perfil…" />;
+  if (data.status === "loading") return <Loading label="Carregando paciente…" />;
   if (data.status === "error") return <ErrorState error={data.error} onRetry={data.retry} />;
   if (!data.data) {
     return (
-      <Empty title="Perfil não encontrado" action={<Link className="font-semibold text-brand underline" href="/">Voltar aos perfis</Link>}>
+      <Empty title="Paciente não encontrado" action={<Link className="font-semibold text-brand underline" href="/">Voltar aos pacientes</Link>}>
         Ele pode ter sido excluído neste navegador.
       </Empty>
     );
@@ -42,7 +42,7 @@ export function ProfilePage({ id }: { id: string }) {
 
   return (
     <div className="space-y-5">
-      <button type="button" onClick={() => router.back()} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-sm font-semibold text-brand hover:bg-mint">
+      <button type="button" onClick={() => router.back()} className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-brand hover:bg-mint">
         <ArrowLeft aria-hidden className="size-4" /> Voltar
       </button>
 
@@ -50,18 +50,27 @@ export function ProfilePage({ id }: { id: string }) {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
           <ProfileImage imagemId={p.imagemId} avatar={p.avatar} nome={p.nome} size={96} />
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-semibold text-muted">Perfil fictício</p>
-            <h1 className="break-words text-[29px] font-bold leading-tight">{p.nome}</h1>
-            <dl className="mt-2 grid gap-x-6 gap-y-1 text-[15px] sm:grid-cols-2">
-              <div className="flex gap-2"><dt className="text-muted">Idade:</dt><dd>{p.idade} {p.idade === 1 ? "ano" : "anos"}</dd></div>
-              <div className="flex gap-2"><dt className="text-muted">Catálogo:</dt><dd>{CATALOG_LABEL[p.catalogo]}</dd></div>
-              <div className="flex gap-2"><dt className="text-muted">Grupo:</dt><dd>{grupo?.nome ?? "Sem grupo"}</dd></div>
-              <div className="flex gap-2"><dt className="text-muted">Cadastro:</dt><dd>{formatDate(p.criadoEm)}</dd></div>
-              <div className="flex gap-2"><dt className="text-muted">Atualizado:</dt><dd>{formatDateTime(p.atualizadoEm)}</dd></div>
-              <div className="flex gap-2"><dt className="text-muted">Sessões:</dt><dd>{sessoes === 0 ? "Nenhuma (somente cadastro)" : sessoes}</dd></div>
+            <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-accent">Paciente</p>
+            <h1 className="break-words text-[30px] font-extrabold leading-tight text-brand">{p.nome}</h1>
+            <dl className="mt-3 grid gap-2 text-[14px] sm:grid-cols-2 xl:grid-cols-3">
+              {(
+                [
+                  [UserRound, "Idade", `${p.idade} ${p.idade === 1 ? "ano" : "anos"} · ${CATALOG_LABEL[p.catalogo]}`],
+                  [FolderOpen, "Grupo", grupo?.nome ?? "Sem grupo"],
+                  [History, "Sessões", sessoes === 0 ? "Nenhuma (somente cadastro)" : String(sessoes)],
+                  [CalendarDays, "Cadastro", formatDate(p.criadoEm)],
+                  [RefreshCw, "Atualizado", formatDateTime(p.atualizadoEm)],
+                ] as const
+              ).map(([Icon, label, value]) => (
+                <div key={label} className="flex items-center gap-2.5 rounded-2xl bg-canvas px-3 py-2">
+                  <Icon aria-hidden className="size-4 shrink-0 text-brand" />
+                  <dt className="text-muted">{label}:</dt>
+                  <dd className="min-w-0 font-semibold">{value}</dd>
+                </div>
+              ))}
             </dl>
-            <p className="mt-2 text-[13px] text-muted">
-              Códigos demonstrativos: <span className="font-mono">{p.codigoA}</span> · <span className="font-mono">{p.codigoB}</span> — aleatórios, sem relação com a imagem ou com resultados. Não são assinaturas eletrônicas.
+            <p className="mt-3 text-[12.5px] text-muted">
+              Códigos do cadastro: <span className="font-mono">{p.codigoA}</span> · <span className="font-mono">{p.codigoB}</span> (identificadores internos, gerados aleatoriamente).
             </p>
           </div>
           <div className="flex flex-wrap gap-2 sm:flex-col">
@@ -74,20 +83,20 @@ export function ProfilePage({ id }: { id: string }) {
                   <Trash2 aria-hidden className="size-4 text-danger" /> Excluir
                 </Button>
               }
-              title={`Excluir o perfil “${p.nome}”?`}
+              title={`Excluir o paciente “${p.nome}”?`}
               description={
                 <p>
-                  O perfil <strong>{p.nome}</strong> será excluído deste navegador junto com{" "}
+                  O cadastro de <strong>{p.nome}</strong> será excluído deste navegador junto com{" "}
                   <strong>
                     {sessoes} {sessoes === 1 ? "sessão" : "sessões"}
                   </strong>
                   , comentários e imagens sem outras referências. Esta ação não pode ser desfeita. Exporte um backup antes, se necessário.
                 </p>
               }
-              confirmLabel="Excluir perfil e sessões"
+              confirmLabel="Excluir paciente e sessões"
               onConfirm={async () => {
                 const r = await getRepository().deleteProfile(p.id);
-                toast(`Perfil excluído com ${r.sessoesRemovidas} sessão(ões).`);
+                toast(`Paciente excluído com ${r.sessoesRemovidas} sessão(ões).`);
                 router.push("/");
               }}
             />
@@ -103,7 +112,7 @@ export function ProfilePage({ id }: { id: string }) {
             value={p.grupoId ?? ""}
             onChange={async (e) => {
               await getRepository().moveProfile(p.id, e.target.value || null);
-              toast("Grupo do perfil atualizado.");
+              toast("Grupo do paciente atualizado.");
             }}
           >
             <option value="">Sem grupo</option>
@@ -119,8 +128,8 @@ export function ProfilePage({ id }: { id: string }) {
       <RunPanel profile={p} />
 
       <section aria-labelledby="historico-titulo" className="space-y-3">
-        <h2 id="historico-titulo" className="text-lg font-bold">
-          Histórico de sessões
+        <h2 id="historico-titulo" className="text-xl font-light text-brand">
+          Histórico de <strong className="font-extrabold">sessões</strong>
         </h2>
         <SessionHistory perfilId={p.id} />
       </section>

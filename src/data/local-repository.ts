@@ -168,7 +168,7 @@ export class LocalRepository implements Repository {
     return wrapQuota(
       this.db.transaction("rw", [this.db.profiles, this.db.groups, this.db.images, this.db.sessions], async () => {
         const cur = await this.db.profiles.get(id);
-        if (!cur) throw new NotFoundError("Perfil");
+        if (!cur) throw new NotFoundError("Paciente");
         await this.assertGroup(data.grupoId);
         let imagemId = cur.imagemId;
         const old = cur.imagemId;
@@ -208,7 +208,7 @@ export class LocalRepository implements Repository {
       [db.profiles, db.sessions, db.runs, db.annotations, db.exports, db.images],
       async () => {
         const p = await db.profiles.get(id);
-        if (!p) throw new NotFoundError("Perfil");
+        if (!p) throw new NotFoundError("Paciente");
         const sessions = await db.sessions.where("perfilId").equals(id).toArray();
         const sessionIds = sessions.map((s) => s.id);
         const imageIds = new Set<string>([p.imagemId, ...sessions.map((s) => s.imagemId)].filter((x): x is string => !!x));
@@ -226,7 +226,7 @@ export class LocalRepository implements Repository {
   async moveProfile(id: string, grupoId: string | null) {
     await this.db.transaction("rw", [this.db.profiles, this.db.groups], async () => {
       const p = await this.db.profiles.get(id);
-      if (!p) throw new NotFoundError("Perfil");
+      if (!p) throw new NotFoundError("Paciente");
       await this.assertGroup(grupoId);
       await this.db.profiles.update(id, { grupoId, atualizadoEm: nowIso() });
     });
@@ -309,7 +309,7 @@ export class LocalRepository implements Repository {
     try {
       return await db.transaction("rw", [db.runs, db.profiles, db.groups], async () => {
         const p = await db.profiles.get(perfilId);
-        if (!p) throw new NotFoundError("Perfil");
+        if (!p) throw new NotFoundError("Paciente");
         if (await db.runs.where("ativaKey").equals(perfilId).first()) throw new ActiveRunError();
         const grupo = p.grupoId ? await db.groups.get(p.grupoId) : undefined;
         const run: Run = {
@@ -384,7 +384,7 @@ export class LocalRepository implements Repository {
           throw new DomainError("A execução não está em andamento.", "invalid_state");
         }
         if (now.getTime() < Date.parse(run.vencimento)) {
-          throw new DomainError("A simulação ainda não terminou.", "not_due");
+          throw new DomainError("A sessão ainda não terminou.", "not_due");
         }
         const sistemas = this.engine.generate({
           semente: run.semente,
@@ -615,10 +615,10 @@ export class LocalRepository implements Repository {
     await wrapQuota(
       db.transaction("rw", [db.groups, db.profiles, db.sessions], async () => {
         if (await db.profiles.filter((p) => !!p.demo).count()) {
-          throw new ConflictError("Os dados de demonstração já estão carregados.");
+          throw new ConflictError("Os dados de exemplo já estão carregados.");
         }
         if (await db.groups.where("chave").equals(data.group.chave).first()) {
-          throw new ConflictError(`Já existe um grupo chamado “${data.group.nome}”. Renomeie-o antes de carregar a demonstração.`);
+          throw new ConflictError(`Já existe um grupo chamado “${data.group.nome}”. Renomeie-o antes de carregar os exemplos.`);
         }
         await db.groups.add(data.group);
         await db.profiles.bulkAdd(data.profiles);

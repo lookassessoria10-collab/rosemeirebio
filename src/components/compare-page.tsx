@@ -77,23 +77,23 @@ export function ComparePage() {
   if (!perfilId) return <Empty title="Nenhum perfil selecionado">Abra a ficha de um perfil com duas ou mais sessões e use “Comparar sessões”.</Empty>;
   if (data.status === "loading") return <Loading label="Carregando sessões…" />;
   if (data.status === "error") return <ErrorState error={data.error} onRetry={data.retry} />;
-  if (!data.data.profile) return <Empty title="Perfil não encontrado">Ele pode ter sido excluído neste navegador.</Empty>;
+  if (!data.data.profile) return <Empty title="Paciente não encontrado">Ele pode ter sido excluído neste navegador.</Empty>;
   const collide = sameMinuteIds(sessions);
 
   return (
     <div className="space-y-4">
       <Link href={`/perfis/${perfilId}`} className="no-print inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-sm font-semibold text-brand hover:bg-mint">
-        <ArrowLeft aria-hidden className="size-4" /> Ficha do perfil
+        <ArrowLeft aria-hidden className="size-4" /> Ficha do paciente
       </Link>
       <div>
-        <p className="text-sm font-semibold text-muted">Comparação de sessões simuladas</p>
+        <p className="text-sm font-semibold text-muted">Comparação de sessões</p>
         <h1 className="text-[29px] font-bold leading-tight">{data.data.profile.nome}</h1>
       </div>
       <SimulationNotice />
       <p className="print-only text-sm">{DISCLAIMER}</p>
 
       {sessions.length < 2 ? (
-        <Empty title="São necessárias duas sessões">Este perfil tem {sessions.length} sessão(ões). Gere outra simulação para comparar.</Empty>
+        <Empty title="São necessárias duas sessões">Este paciente tem {sessions.length} sessão(ões). Realize outra sessão para comparar.</Empty>
       ) : (
         <>
           <Card className="no-print">
@@ -195,7 +195,7 @@ export function ComparePage() {
                 </div>
               </div>
 
-              <div className="hidden overflow-x-auto rounded-lg border border-line bg-surface md:block print:block">
+              <div className="hidden overflow-x-auto rounded-[22px] bg-surface shadow-soft ring-1 ring-line/80 md:block print:block">
                 <table className="w-full text-left text-sm">
                   <caption className="sr-only">Pares de sistema e item comparados</caption>
                   <thead className="bg-mint text-brand-strong">
@@ -233,7 +233,7 @@ export function ComparePage() {
               </div>
               <ul className="space-y-2 md:hidden print:hidden">
                 {rows.map((r) => (
-                  <li key={r.itemId} className="rounded-lg border border-line bg-surface p-3 text-sm">
+                  <li key={r.itemId} className="rounded-2xl bg-surface p-3 text-sm shadow-soft ring-1 ring-line/80">
                     <p className="font-semibold">{r.itemNome}</p>
                     <p className="text-[13px] text-muted">{r.sistemaNome} · {PRESENCE[r.presenca]}</p>
                     <p className="mt-1">A: <strong>{val(r.a)}</strong> ({cls(r.a)}) · B: <strong>{val(r.b)}</strong> ({cls(r.b)})</p>
@@ -241,7 +241,7 @@ export function ComparePage() {
                   </li>
                 ))}
               </ul>
-              {!rows.length ? <p className="rounded-lg border border-dashed border-line-strong p-4 text-center text-muted">Nenhum par corresponde ao filtro.</p> : null}
+              {!rows.length ? <p className="rounded-2xl border border-dashed border-line-strong p-4 text-center text-muted">Nenhum par corresponde ao filtro.</p> : null}
             </>
           ) : null}
         </>

@@ -16,7 +16,7 @@ const EMPTY: Preferences["responsavel"] = { nome: "", espaco: "", contato: "", e
 
 export function ExportDialog({ session, open, onOpenChange, initialKind }: { session: Session; open: boolean; onOpenChange: (o: boolean) => void; initialKind: "resumo" | "completo" }) {
   return (
-    <Modal open={open} onOpenChange={onOpenChange} title="Exportar relatório em PDF" description="O PDF é gerado neste navegador. Todas as páginas trazem o aviso de simulação." wide>
+    <Modal open={open} onOpenChange={onOpenChange} title="Exportar relatório em PDF" description="O PDF é gerado neste navegador, com a sua identidade visual. Todas as páginas trazem o aviso sobre a origem dos valores." wide>
       {open ? <ExportForm key={session.id + initialKind} session={session} initialKind={initialKind} onClose={() => onOpenChange(false)} /> : null}
     </Modal>
   );
@@ -96,7 +96,7 @@ function ExportForm({ session, initialKind, onClose }: { session: Session; initi
                 ["completo", "Completo"],
               ] as const
             ).map(([k, l]) => (
-              <label key={k} className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border px-3 text-sm font-semibold ${kind === k ? "border-brand bg-mint" : "border-line-strong"}`}>
+              <label key={k} className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-all ${kind === k ? "border-brand bg-mint text-brand-strong" : "border-line-strong hover:border-brand/40"}`}>
                 <input type="radio" name="tipo-pdf" checked={kind === k} onChange={() => setKind(k)} className="size-4 accent-[var(--color-brand)]" />
                 {l}
               </label>
@@ -106,9 +106,9 @@ function ExportForm({ session, initialKind, onClose }: { session: Session; initi
         </fieldset>
         <label className="flex min-h-11 items-center gap-2 text-sm font-semibold">
           <input type="checkbox" checked={incluirAvatar} onChange={(e) => setIncluirAvatar(e.target.checked)} className="size-5 accent-[var(--color-brand)]" />
-          Incluir imagem ou avatar do perfil
+          Incluir foto ou avatar do paciente
         </label>
-        <details className="rounded-lg border border-line p-3" open={!!(resp.nome || resp.espaco)}>
+        <details className="rounded-2xl bg-canvas p-3 ring-1 ring-line/70" open={!!(resp.nome || resp.espaco)}>
           <summary className="min-h-8 cursor-pointer text-sm font-semibold">Dados opcionais do responsável</summary>
           <div className="mt-3 space-y-3">
             <Field id="resp-nome" label="Responsável"><input id="resp-nome" className={inputClass} value={resp.nome} onChange={set("nome")} /></Field>
@@ -135,7 +135,7 @@ function ExportForm({ session, initialKind, onClose }: { session: Session; initi
           </Button>
         </div>
       </div>
-      <div className="min-h-[320px] rounded-lg border border-line bg-canvas">
+      <div className="min-h-[320px] overflow-hidden rounded-2xl bg-canvas ring-1 ring-line/70">
         {preview ? (
           <iframe title={`Prévia do PDF ${preview.fileName}`} src={preview.url} className="h-[68vh] w-full rounded-lg" />
         ) : (

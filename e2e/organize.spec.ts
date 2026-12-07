@@ -41,33 +41,33 @@ test("grupos: criar, renomear, rejeitar duplicado, mover e remover preservando p
 
 test("arquivo inválido como foto é recusado antes de salvar", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("main").getByRole("button", { name: "Novo perfil" }).first().click();
-  const dialog = page.getByRole("dialog", { name: "Novo perfil fictício" });
+  await page.getByRole("main").getByRole("button", { name: "Novo paciente" }).first().click();
+  const dialog = page.getByRole("dialog", { name: "Novo paciente" });
   await dialog.getByRole("radio", { name: "Foto" }).click();
   await dialog.locator("#perfil-foto").setInputFiles({ name: "falsa.png", mimeType: "image/png", buffer: Buffer.from("isto não é uma imagem") });
   await expect(dialog.getByRole("alert")).toContainText("não é uma imagem JPG, PNG ou WebP");
-  await dialog.getByLabel("Nome fictício").fill("Sem Foto");
+  await dialog.getByLabel("Nome do paciente").fill("Sem Foto");
   await dialog.getByLabel("Idade (anos)").fill("10");
   await dialog.getByRole("radio", { name: "Feminino" }).check();
-  await dialog.getByRole("button", { name: "Criar perfil" }).click();
-  await expect(dialog.getByText("Envie uma foto ou escolha um avatar sintético.")).toBeVisible();
+  await dialog.getByRole("button", { name: "Cadastrar paciente" }).click();
+  await expect(dialog.getByText("Envie uma foto ou escolha um avatar.")).toBeVisible();
 });
 
 test("foto PNG válida é processada e exibida", async ({ page }) => {
   // PNG 1x1 válido.
   const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", "base64");
   await page.goto("/");
-  await page.getByRole("main").getByRole("button", { name: "Novo perfil" }).first().click();
-  const dialog = page.getByRole("dialog", { name: "Novo perfil fictício" });
-  await dialog.getByLabel("Nome fictício").fill("Com Foto");
+  await page.getByRole("main").getByRole("button", { name: "Novo paciente" }).first().click();
+  const dialog = page.getByRole("dialog", { name: "Novo paciente" });
+  await dialog.getByLabel("Nome do paciente").fill("Com Foto");
   await dialog.getByLabel("Idade (anos)").fill("10");
   await dialog.getByRole("radio", { name: "Masculino" }).check();
   await dialog.getByRole("radio", { name: "Foto" }).click();
   await dialog.locator("#perfil-foto").setInputFiles({ name: "ponto.png", mimeType: "image/png", buffer: png });
   await expect(dialog.getByAltText("Prévia da foto processada")).toBeVisible();
-  await dialog.getByRole("button", { name: "Criar perfil" }).click();
+  await dialog.getByRole("button", { name: "Cadastrar paciente" }).click();
   await expect(dialog).toBeHidden();
-  await expect(page.getByAltText("Imagem do perfil fictício Com Foto")).toBeVisible();
+  await expect(page.getByAltText("Foto de Com Foto")).toBeVisible();
 });
 
 test("backup: exportar e restaurar com prévia rejeita conflitos", async ({ page }) => {
@@ -77,11 +77,11 @@ test("backup: exportar e restaurar com prévia rejeita conflitos", async ({ page
   const dl = page.waitForEvent("download");
   await page.getByRole("button", { name: "Exportar backup" }).click();
   const file = await dl;
-  expect(file.suggestedFilename()).toMatch(/^estudio-simulacoes-backup-.*\.json$/);
+  expect(file.suggestedFilename()).toMatch(/^bioressonancia-backup-.*\.json$/);
   const path = await file.path();
   await page.locator("#arquivo-backup").setInputFiles(path);
   const preview = page.getByTestId("previa-backup");
-  await expect(preview).toContainText("1 perfis");
+  await expect(preview).toContainText("1 pacientes");
   await expect(preview).toContainText("Conflitos com dados existentes");
   await expect(preview.getByRole("button", { name: "Importar agora" })).toBeDisabled();
 
@@ -115,11 +115,11 @@ test("voltar restaura filtros e rolagem sem nomes na URL", async ({ page }) => {
   for (const n of ["Ana Um", "Ana Dois", "Beto Três"]) await createProfile(page, { nome: n, idade: "20", catalogo: n.startsWith("Beto") ? "Masculino" : "Feminino" });
   await page.getByLabel("Buscar por nome").fill("ana");
   await page.getByLabel("Catálogo").selectOption("f");
-  await expect(page.getByText(/Mostrando 2 de 3 perfis/)).toBeVisible();
+  await expect(page.getByText(/Mostrando 2 de 3 pacientes/)).toBeVisible();
   await openProfile(page, "Ana Dois");
   expect(page.url()).not.toMatch(/ana/i);
   await page.goBack();
   await expect(page.getByLabel("Buscar por nome")).toHaveValue("ana");
   await expect(page.getByLabel("Catálogo")).toHaveValue("f");
-  await expect(page.getByText(/Mostrando 2 de 3 perfis/)).toBeVisible();
+  await expect(page.getByText(/Mostrando 2 de 3 pacientes/)).toBeVisible();
 });

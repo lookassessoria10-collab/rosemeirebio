@@ -1,6 +1,6 @@
 "use client";
 
-import { FolderPlus, LayoutGrid, List, Pencil, Plus, Search, Trash2, Users, X } from "lucide-react";
+import { Activity, CalendarClock, FolderPlus, LayoutGrid, Pencil, Rows3, Search, Trash2, UserRoundPlus, UsersRound, X, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
@@ -36,27 +36,34 @@ import { useToast } from "./ui/toast";
 function HistoryBadge({ s }: { s: ProfileSummary }) {
   if (s.execucaoAtiva) {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full border border-amber-line bg-amber-bg px-2 py-0.5 text-[13px] font-semibold text-amber-ink">
-        {s.execucaoAtiva.estado === "falha" ? "Falha ao gravar sessão" : "Simulação em andamento"}
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-peach px-2.5 py-0.5 text-[12.5px] font-semibold text-accent-strong">
+        <span aria-hidden className="size-1.5 animate-pulse rounded-full bg-accent" />
+        {s.execucaoAtiva.estado === "falha" ? "Falha ao gravar sessão" : "Sessão em andamento"}
       </span>
     );
   }
   if (s.sessoes === 0) {
-    return <span className="inline-flex rounded-full border border-line-strong px-2 py-0.5 text-[13px] font-semibold text-muted">Cadastrado · sem sessões</span>;
+    return <span className="inline-flex rounded-full bg-canvas px-2.5 py-0.5 text-[12.5px] font-semibold text-muted ring-1 ring-line">Cadastrado · sem sessões</span>;
   }
   return (
-    <span className="inline-flex rounded-full bg-mint px-2 py-0.5 text-[13px] font-semibold text-brand-strong">
+    <span className="inline-flex rounded-full bg-mint px-2.5 py-0.5 text-[12.5px] font-semibold text-brand-strong">
       {s.sessoes} {s.sessoes === 1 ? "sessão concluída" : "sessões concluídas"}
     </span>
   );
 }
 
-function Indicator({ label, value, hint }: { label: string; value: string; hint?: string }) {
+function Indicator({ label, value, hint, icon: Icon, tone }: { label: string; value: string; hint?: string; icon: LucideIcon; tone: "brand" | "accent" | "wine" }) {
+  const tones = { brand: "bg-mint text-brand", accent: "bg-peach text-accent", wine: "bg-[#f6e8ef] text-wine" };
   return (
-    <div className="rounded-lg border border-line bg-surface p-4">
-      <p className="text-sm font-semibold text-muted">{label}</p>
-      <p className="mt-1 font-display text-2xl font-bold">{value}</p>
-      {hint ? <p className="text-[13px] text-muted">{hint}</p> : null}
+    <div className="flex items-center gap-4 rounded-[22px] bg-surface p-4 shadow-soft ring-1 ring-line/80">
+      <span className={`flex size-12 shrink-0 items-center justify-center rounded-2xl ${tones[tone]}`}>
+        <Icon aria-hidden className="size-6" />
+      </span>
+      <div className="min-w-0">
+        <p className="text-[13px] font-semibold text-muted">{label}</p>
+        <p className="font-display text-2xl font-extrabold leading-tight text-ink">{value}</p>
+        {hint ? <p className="truncate text-[12.5px] text-muted">{hint}</p> : null}
+      </div>
     </div>
   );
 }
@@ -138,11 +145,13 @@ export function Dashboard() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-[29px] font-bold leading-tight">Perfis</h1>
-          <p className="text-muted">Perfis fictícios, sessões simuladas e relatórios demonstrativos.</p>
+          <h1 className="text-[32px] font-light leading-tight text-brand">
+            Seus <strong className="font-black">pacientes</strong>
+          </h1>
+          <p className="text-muted">Cadastro, sessões, histórico e relatórios.</p>
         </div>
-        <Button onClick={() => dialog.openCreate({ grupoId: activeGroup?.id ?? null })}>
-          <Plus aria-hidden className="size-5" /> Novo perfil
+        <Button variant="accent" onClick={() => dialog.openCreate({ grupoId: activeGroup?.id ?? null })}>
+          <UserRoundPlus aria-hidden className="size-5" /> Novo paciente
         </Button>
       </div>
 
@@ -150,17 +159,17 @@ export function Dashboard() {
         collapsed={bannerCollapsed}
         onToggle={() => writeBannerCollapsed(!bannerCollapsed)}
         title={brand.nome}
-        subtitle="Cadastre perfis fictícios, gere sessões temporizadas com pontos simulados e exporte relatórios. Nada é medido: os valores são gerados pelo programa."
+        subtitle="Cadastre pacientes, conduza sessões temporizadas, acompanhe o histórico e gere relatórios em PDF com a sua identidade."
       />
 
       <div className="grid gap-3 sm:grid-cols-3" aria-label="Indicadores">
-        <Indicator label="Perfis" value={stats.data ? String(stats.data.perfis) : "—"} />
-        <Indicator label="Sessões concluídas" value={stats.data ? String(stats.data.sessoes) : "—"} />
-        <Indicator label="Última sessão" value={stats.data?.ultimaSessao ? formatDate(stats.data.ultimaSessao) : "Nenhuma"} hint={stats.data?.ultimaSessao ? formatDateTime(stats.data.ultimaSessao) : undefined} />
+        <Indicator icon={UsersRound} tone="brand" label="Pacientes" value={stats.data ? String(stats.data.perfis) : "—"} />
+        <Indicator icon={Activity} tone="accent" label="Sessões concluídas" value={stats.data ? String(stats.data.sessoes) : "—"} />
+        <Indicator icon={CalendarClock} tone="wine" label="Última sessão" value={stats.data?.ultimaSessao ? formatDate(stats.data.ultimaSessao) : "Nenhuma"} hint={stats.data?.ultimaSessao ? formatDateTime(stats.data.ultimaSessao) : undefined} />
       </div>
 
       {/* Abas de grupos */}
-      <div className="rounded-lg border border-line bg-surface p-3">
+      <div className="rounded-[22px] bg-surface p-3 shadow-soft ring-1 ring-line/80">
         <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar por grupo">
           {[
             { id: "all", nome: "Todos", n: all.length },
@@ -172,9 +181,9 @@ export function Dashboard() {
               type="button"
               aria-pressed={dash.group === t.id}
               onClick={() => setDashboard({ group: t.id })}
-              className={`min-h-11 rounded-lg border px-3 text-sm font-semibold sm:min-h-9 ${dash.group === t.id ? "border-brand bg-mint text-brand-strong" : "border-line hover:bg-canvas"}`}
+              className={`min-h-11 rounded-full px-4 text-sm font-semibold transition-all sm:min-h-9 ${dash.group === t.id ? "bg-brand text-white shadow-soft" : "text-ink hover:bg-mint"}`}
             >
-              {t.nome} <span className="ml-1 rounded bg-white/70 px-1.5 text-[13px] text-muted">{t.n}</span>
+              {t.nome} <span className={`ml-1 rounded-full px-1.5 text-[12px] ${dash.group === t.id ? "bg-white/20 text-white" : "bg-canvas text-muted"}`}>{t.n}</span>
             </button>
           ))}
           <Button variant="ghost" size="sm" onClick={() => setGroupDialog({ open: true, group: null })}>
@@ -200,14 +209,14 @@ export function Dashboard() {
                 <p>
                   {countFor(activeGroup.id) === 0
                     ? "O grupo está vazio."
-                    : `Os ${countFor(activeGroup.id)} perfis deste grupo ficarão sem grupo. Nenhum perfil ou sessão será excluído.`}
+                    : `Os ${countFor(activeGroup.id)} pacientes deste grupo ficarão sem grupo. Nenhum paciente ou sessão será excluído.`}
                 </p>
               }
               confirmLabel="Remover grupo"
               onConfirm={async () => {
                 const r = await getRepository().deleteGroup(activeGroup.id);
                 setDashboard({ group: "all" });
-                toast(`Grupo removido. ${r.desvinculados} perfil(is) ficaram sem grupo.`);
+                toast(`Grupo removido. ${r.desvinculados} paciente(s) ficaram sem grupo.`);
               }}
             />
           </div>
@@ -243,11 +252,11 @@ export function Dashboard() {
             <option value="m">Masculino</option>
           </select>
         </div>
-        <div role="radiogroup" aria-label="Visualização" className="flex gap-1 rounded-lg border border-line-strong bg-surface p-1">
+        <div role="radiogroup" aria-label="Visualização" className="flex gap-1 rounded-full bg-surface p-1 shadow-soft ring-1 ring-line">
           {(
             [
               ["grid", "Grade", LayoutGrid],
-              ["list", "Lista", List],
+              ["list", "Lista", Rows3],
             ] as const
           ).map(([k, label, Icon]) => (
             <button
@@ -256,7 +265,7 @@ export function Dashboard() {
               role="radio"
               aria-checked={view === k}
               onClick={() => changeView(k)}
-              className={`inline-flex min-h-9 min-w-11 items-center gap-1.5 rounded-md px-3 text-sm font-semibold ${view === k ? "bg-mint text-brand-strong" : "hover:bg-canvas"}`}
+              className={`inline-flex min-h-9 min-w-11 items-center gap-1.5 rounded-full px-3.5 text-sm font-semibold transition-all ${view === k ? "bg-brand text-white" : "hover:bg-mint"}`}
             >
               <Icon aria-hidden className="size-4" /> {label}
             </button>
@@ -266,7 +275,7 @@ export function Dashboard() {
 
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm" aria-live="polite">
         <p className="text-muted">
-          Mostrando <strong className="text-ink">{filtered.length}</strong> de <strong className="text-ink">{all.length}</strong> {all.length === 1 ? "perfil" : "perfis"}
+          Mostrando <strong className="text-ink">{filtered.length}</strong> de <strong className="text-ink">{all.length}</strong> {all.length === 1 ? "paciente" : "pacientes"}
         </p>
         {filtersActive ? (
           <Button variant="ghost" size="sm" onClick={clearFilters}>
@@ -275,35 +284,35 @@ export function Dashboard() {
         ) : null}
       </div>
 
-      {summaries.status === "loading" ? <Loading label="Carregando perfis…" /> : null}
+      {summaries.status === "loading" ? <Loading label="Carregando pacientes…" /> : null}
       {summaries.status === "error" ? <ErrorState error={summaries.error} onRetry={summaries.retry} /> : null}
       {summaries.status === "ok" && all.length === 0 ? (
         <Empty
-          icon={<Users aria-hidden className="size-9" />}
-          title="Nenhum perfil cadastrado"
+          icon={<UsersRound aria-hidden className="size-8" />}
+          title="Nenhum paciente cadastrado"
           action={
-            <Button onClick={() => dialog.openCreate()}>
-              <Plus aria-hidden className="size-5" /> Criar primeiro perfil
+            <Button variant="accent" onClick={() => dialog.openCreate()}>
+              <UserRoundPlus aria-hidden className="size-5" /> Cadastrar primeiro paciente
             </Button>
           }
         >
-          Crie um perfil fictício para começar. Se preferir, carregue dados de demonstração em <Link className="font-semibold text-brand underline" href="/configuracoes#demonstracao">Configurações</Link>.
+          Cadastre um paciente para começar. Para conhecer o sistema, carregue os dados de exemplo em <Link className="font-semibold text-brand underline" href="/configuracoes#demonstracao">Configurações</Link>.
         </Empty>
       ) : null}
       {summaries.status === "ok" && all.length > 0 && filtered.length === 0 ? (
-        <Empty title="Nenhum perfil corresponde aos filtros" action={<Button variant="secondary" onClick={clearFilters}>Limpar filtros</Button>}>
+        <Empty title="Nenhum paciente corresponde aos filtros" action={<Button variant="secondary" onClick={clearFilters}>Limpar filtros</Button>}>
           A busca ignora acentos, maiúsculas e espaços. Tente outro trecho ou remova filtros.
         </Empty>
       ) : null}
 
       {filtered.length > 0 && view === "grid" ? (
-        <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3" aria-label="Perfis">
+        <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3" aria-label="Pacientes">
           {filtered.map((s) => (
-            <li key={s.profile.id} className="relative flex gap-3 rounded-lg border border-line bg-surface p-4 focus-within:border-brand hover:border-line-strong">
+            <li key={s.profile.id} className="group animate-rise relative flex gap-4 rounded-[22px] bg-surface p-4 shadow-soft ring-1 ring-line/80 transition-all duration-200 focus-within:ring-brand hover:-translate-y-0.5 hover:shadow-lift">
               <ProfileImage imagemId={s.profile.imagemId} avatar={s.profile.avatar} nome={s.profile.nome} size={64} />
               <div className="min-w-0 flex-1">
-                <h2 className="truncate text-base font-bold">
-                  <Link href={`/perfis/${s.profile.id}`} className="after:absolute after:inset-0 hover:underline">
+                <h2 className="truncate text-base font-bold text-ink group-hover:text-brand">
+                  <Link href={`/perfis/${s.profile.id}`} className="after:absolute after:inset-0">
                     {s.profile.nome}
                   </Link>
                 </h2>
@@ -325,12 +334,12 @@ export function Dashboard() {
 
       {filtered.length > 0 && view === "list" ? (
         <>
-          <div className="hidden overflow-hidden rounded-lg border border-line bg-surface md:block">
+          <div className="hidden overflow-hidden rounded-[22px] bg-surface shadow-soft ring-1 ring-line/80 md:block">
             <table className="w-full text-left text-[15px]">
-              <caption className="sr-only">Lista de perfis fictícios</caption>
-              <thead className="bg-mint text-sm text-brand-strong">
+              <caption className="sr-only">Lista de pacientes</caption>
+              <thead className="bg-mint/70 text-[12.5px] uppercase tracking-wide text-brand-strong">
                 <tr>
-                  <th scope="col" className="px-4 py-2.5">Perfil</th>
+                  <th scope="col" className="px-4 py-2.5">Paciente</th>
                   <th scope="col" className="px-3 py-2.5">Idade</th>
                   <th scope="col" className="px-3 py-2.5">Catálogo</th>
                   <th scope="col" className="px-3 py-2.5">Grupo</th>
@@ -341,7 +350,7 @@ export function Dashboard() {
               </thead>
               <tbody>
                 {filtered.map((s) => (
-                  <tr key={s.profile.id} className="border-t border-line">
+                  <tr key={s.profile.id} className="border-t border-line transition-colors hover:bg-canvas/70">
                     <td className="px-4 py-2">
                       <div className="flex items-center gap-3">
                         <ProfileImage imagemId={s.profile.imagemId} avatar={s.profile.avatar} nome={s.profile.nome} size={36} />
@@ -354,7 +363,7 @@ export function Dashboard() {
                     <td className="px-3 py-2"><HistoryBadge s={s} /></td>
                     <td className="px-3 py-2 text-sm text-muted">{formatDate(s.profile.atualizadoEm)}</td>
                     <td className="px-3 py-2 text-right">
-                      <Link href={`/perfis/${s.profile.id}`} className="inline-flex min-h-11 items-center rounded-lg px-3 font-semibold text-brand hover:bg-mint" aria-label={`Abrir ${s.profile.nome}`}>
+                      <Link href={`/perfis/${s.profile.id}`} className="inline-flex min-h-11 items-center rounded-full px-4 font-semibold text-brand hover:bg-mint" aria-label={`Abrir ${s.profile.nome}`}>
                         Abrir
                       </Link>
                     </td>
@@ -363,7 +372,7 @@ export function Dashboard() {
               </tbody>
             </table>
           </div>
-          <ul className="divide-y divide-line rounded-lg border border-line bg-surface md:hidden" aria-label="Perfis">
+          <ul className="divide-y divide-line overflow-hidden rounded-[22px] bg-surface shadow-soft ring-1 ring-line/80 md:hidden" aria-label="Pacientes">
             {filtered.map((s) => (
               <li key={s.profile.id}>
                 <Link href={`/perfis/${s.profile.id}`} className="flex min-h-14 items-center gap-3 px-3 py-2 hover:bg-canvas">

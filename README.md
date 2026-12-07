@@ -1,6 +1,6 @@
-# Estúdio de Simulações
+# Bioressonância · Dra. Rose Meire Sousa
 
-Simulador **demonstrativo** de perfis fictícios, sessões temporizadas e relatórios em PDF.
+Sistema de atendimento com cadastro de pacientes, sessões temporizadas, histórico, comparação e relatórios em PDF, na identidade visual da Dra. Rose Meire Sousa (roxo, laranja-avermelhado e vinho, tipografia Montserrat). Os valores de cada sessão são gerados pelo programa, sem medição do corpo; o aviso aparece nas telas de sessão, resultado, comparação e em todas as páginas dos PDFs.
 
 > Os valores são **simulados, gerados pelo programa**, sem medição do corpo e **sem finalidade diagnóstica ou terapêutica**. A foto, quando enviada, não é interpretada. Não use este produto com dados reais de pessoas.
 
@@ -50,11 +50,11 @@ Os testes de navegador usam o **Microsoft Edge** instalado (`channel: "msedge"`)
 - **Exclusões confirmadas**: a de perfil nomeia o perfil, informa quantas sessões serão afetadas e apaga os dados associados e as imagens sem referência. A de sessão é uma ação separada.
 - **Ficha** (`/perfis/[id]`): resumo, dois códigos demonstrativos, nova simulação com a contagem de sistemas e itens a gerar, histórico decrescente e acesso à comparação.
 - **Simulação temporizada** de 60 s: barra de progresso, segundos restantes e cancelamento. O tempo é calculado pelo instante final, então a execução se recupera após recarga ou aba em segundo plano. Início duplicado é bloqueado (também por índice único no banco). A conclusão acontece uma única vez em transação, mesmo com duas abas abertas. Cancelar não gera resultado. Um erro de cota não exibe sucesso nem deixa sessão parcial, e mostra como exportar o backup e tentar de novo.
-- **Resultado** (`/sessoes/[id]`): identificação fictícia, data, aviso, exportações e as abas Resumo, Sistemas (lista pesquisável com contagens e filtros de direção e intensidade), Histórico e Comparação. A barra é simétrica, com marcador limitado ao desenho e legenda.
+- **Resultado** (`/sessoes/[id]`): identificação do paciente, data, aviso, exportações e as abas Resumo, Sistemas (lista pesquisável com contagens e filtros de direção e intensidade), Histórico e Comparação. A barra é simétrica, com marcador limitado ao desenho e legenda.
 - **Comparação** (`/comparar`): seletores A e B distintos, inversão, datas explícitas e união pelos IDs estáveis. Itens ausentes aparecem como “Sem valor” e não entram na diferença. Escalas diferentes aparecem como “Não comparável”. Há filtros de comuns, exclusivos, alterados e por sistema, além de impressão e PDF comparativo que identificam o filtro aplicado.
 - **PDFs** (jsPDF com DejaVu Sans incorporada, carregados sob demanda): resumo, completo (índice navegável e marcadores) e comparativo. Formato A4, texto selecionável e acentuado, aviso e “Página X de Y” em todas as páginas, cabeçalho repetido, “(continuação)” em tabelas que atravessam páginas, linhas inteiras, cores legíveis em cinza, campos vazios omitidos, avatar opcional, prévia e nome de arquivo com data e código opaco.
 - **Backup** (Configurações): JSON versionado com imagens. A restauração mostra uma prévia e valida tamanho, esquema, vínculos, versões, duplicidades e coerência das classificações. A importação é atômica, e conflitos são recusados sem sobrescrever nada.
-- **Dados de demonstração** criados manualmente, com sementes próprias, marcados como `demo` e removíveis à parte.
+- **Dados de exemplo** criados manualmente, com sementes próprias, marcados como `demo` e removíveis à parte.
 - **Sobre**: contrato do produto, contadores de códigos demonstrativos (categorias “assinatura” e “sinal”), armazenamento, motor e catálogo.
 
 ## Arquitetura
@@ -118,7 +118,7 @@ e2e/                     Playwright
 - Não houve testes em aparelhos físicos nem em leitores de tela reais. A acessibilidade foi verificada por estrutura (rótulos, papéis, foco, Escape) e pelos testes automatizados.
 - A conversão HEIC não é suportada (só JPG, PNG e WebP). O backup carrega as imagens inteiras em memória.
 - A impressão do comparativo pela caixa do navegador depende do motor de impressão. O PDF comparativo é a saída recomendada.
-- Os PDFs usam DejaVu Sans, não Manrope nem DM Sans, porque jsPDF exige TTF e a DejaVu cobre caracteres como α e γ.
+- Os PDFs usam DejaVu Sans, não Montserrat, porque jsPDF exige TTF e a DejaVu cobre caracteres como α e γ.
 
 ## Personalização
 
@@ -146,4 +146,11 @@ A hospedagem na Vercel, por si só, não sincroniza o banco local: cada navegado
 
 ## Licenças de terceiros
 
-Manrope e DM Sans (SIL OFL, via Fontsource), DejaVu Sans (ver `public/fonts/LICENSE-DejaVu.txt`), Lucide (ISC), Radix UI (MIT), Dexie (Apache-2.0), jsPDF (MIT) e Zod (MIT).
+Montserrat (SIL OFL, via Fontsource), DejaVu Sans (ver `public/fonts/LICENSE-DejaVu.txt`), Lucide (ISC), Radix UI (MIT), Dexie (Apache-2.0), jsPDF (MIT) e Zod (MIT).
+
+## Identidade visual
+
+- Marca, profissional (nome, registro e foto em `public/brand/`), cores e textos ficam em `src/config/brand.ts`; os tokens de cor da interface ficam em `src/app/globals.css` (`@theme`).
+- Paleta: roxo `#4e3a87`, laranja-avermelhado `#c8432b`, vinho `#6b1f45`, lilás `#f1edf8`. Tipografia Montserrat em pesos leve e black, como nas peças da marca.
+- A marca facetada (`src/components/brand-mark.tsx`) é desenhada em SVG; nos PDFs, uma versão simplificada aparece no cabeçalho em degradê.
+- O nome interno do banco (`estudio-simulacoes`) e o formato de backup foram mantidos para não perder dados já gravados.

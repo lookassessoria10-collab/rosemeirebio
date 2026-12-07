@@ -22,7 +22,7 @@ export class DomainError extends Error {
 }
 export class ActiveRunError extends DomainError {
   constructor() {
-    super("Já existe uma simulação em andamento para este perfil.", "active_run");
+    super("Já existe uma sessão em andamento para este paciente.", "active_run");
   }
 }
 export class NotFoundError extends DomainError {
